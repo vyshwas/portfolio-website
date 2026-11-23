@@ -195,7 +195,7 @@ export const projects = [
     filmPoster: './assets/furnace-film-poster.jpg',
     filmLabel: 'The 34-second film',
     filmAlt:
-      "A dark, terminal-style film: a green tick is shown to be unreliable, then Furnace returns three verdicts, READY, NOT READY and NOT SURE YET, points to the exact seam with a fix prompt instead of an auto-repair, and ends on an illustrative receipt reading \"a check, not a guarantee\".",
+      "A dark, terminal-style film: a green tick is shown to be unreliable, then Furnace returns three verdicts, READY, NOT READY and NOT SURE YET, points to the exact seam with a fix prompt instead of an auto-repair, and ends on a card that lists the three verdicts and what each means, with the line \"a check, not a guarantee\".",
     filmTranscript: [
       "AI tools let anyone ship in a weekend. But they don't tell you if it's safe for real users.",
       "Existing tools perform certainty. A false green tick stops the builder from looking.",
