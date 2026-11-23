@@ -164,6 +164,48 @@ export const projects = [
   },
   {
     no: '05',
+    title: 'Furnace',
+    tagline: 'A launch-readiness checker that says what it checked, and what it could not.',
+    year: '2026',
+    role: 'FOUNDER • PRODUCT STRATEGY + INTERACTION + CLI',
+    context:
+      'As founder, designer and builder (2025 to 2026), I made Furnace: a launch-readiness checker for apps made with AI. It reads an app\'s code locally, checks every route, optionally checks the live site, and returns one verdict with a fix list. It is a live alpha, and a check, not a security guarantee.',
+    problem:
+      'People can now ship a working app in a weekend. They still cannot tell whether it is safe to put in front of real users. Existing tools report what they find, and a green tick can mean less than it says. How do you build a verdict a builder can trust?',
+    approach: [
+      'Decision 1: Three honest verdicts over one green tick. Furnace returns READY, NOT READY or NOT SURE YET. READY means checked, and nothing found in what it could check. NOT READY means at least one real problem. NOT SURE YET means only the owner can answer, so it stays open. Missing evidence never becomes a pass, because a false READY is worse than a false alarm: it stops the builder from looking.',
+      'Decision 2: A fix prompt over a promise of auto-repair. I tested automated fixes, and only a fraction were correct. So each finding says where it is, why it matters, and gives a prompt to hand back to an AI coding tool. The tool can point. It should not pretend to decide.',
+      'Decision 3: Show the limits as part of the product. The sample audit report is anonymised and public, and it records what a hand check changed, including a finding dropped as a false alarm. The product line is the one I now design by: say what you checked, and say what you did not.',
+      'What I would do differently: I built the checker before watching five strangers install it. The next honest test is not another feature. It is sitting beside a first-time builder and watching where the command line loses them.',
+    ],
+    outcome: [
+      'Three verdicts, where missing evidence never becomes a pass',
+      'Findings that come with a fix prompt, not a promise of auto-repair',
+      'A public, anonymised sample audit report, and a live alpha',
+    ],
+    stack: ['Product strategy', 'Decision systems', 'CLI', 'Built end to end'],
+    protoUrl: '',
+    preview: './assets/furnace-report.jpg',
+    previewAlt: 'A sample Furnace audit report: one confirmed problem, zero likely, zero questions, and a note on what the hand check changed',
+    previewPos: 'object-top',
+    link: 'https://vyshwas.github.io/furnace-site/',
+    linkLabel: 'Visit the live alpha',
+    // The 34-second film (narrated, subtitles burned in). Plays only on request: no autoplay, nothing preloaded.
+    film: './assets/furnace-film.mp4',
+    filmPoster: './assets/furnace-film-poster.jpg',
+    filmLabel: 'The 34-second film',
+    filmAlt:
+      "A dark, terminal-style film: a green tick is shown to be unreliable, then Furnace returns three verdicts, READY, NOT READY and NOT SURE YET, points to the exact seam with a fix prompt instead of an auto-repair, and ends on an illustrative receipt reading \"a check, not a guarantee\".",
+    filmTranscript: [
+      "AI tools let anyone ship in a weekend. But they don't tell you if it's safe for real users.",
+      "Existing tools perform certainty. A false green tick stops the builder from looking.",
+      "Furnace returns three honest verdicts: READY, NOT READY, and NOT SURE YET. Missing evidence never becomes a pass.",
+      "Instead of false auto-repairs, Furnace pinpoints the seam and gives an exact prompt to fix it.",
+      "Say what you checked, and say what you didn't. Furnace: a check, not a guarantee.",
+    ],
+  },
+  {
+    no: '06',
     title: 'The Whole Fruit',
     tagline: 'Brand strategy and packaging system built on restraint.',
     year: '2024',
@@ -189,7 +231,7 @@ export const projects = [
     linkLabel: 'See Brand System',
   },
   {
-    no: '06',
+    no: '07',
     title: 'Gamut',
     tagline: 'A color-and-type systems engine encoding design judgment into tokens.',
     year: '2025',

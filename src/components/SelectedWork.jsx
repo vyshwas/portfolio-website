@@ -14,12 +14,13 @@ const presentation = {
   Nocturne: { slug: 'nocturne', category: 'Trust & interaction design', format: 'mockup', width: 1600, height: 1000 },
   Munim: { slug: 'munim', category: 'Agentic finance & product systems', format: 'mockup', width: 1600, height: 1000 },
   Tuck: { slug: 'tuck', category: 'Behaviour design & mobile', format: 'mockup', width: 1600, height: 1000 },
+  Furnace: { slug: 'furnace', category: 'Trust & developer tooling', format: 'screen', width: 720, height: 640 },
   'The Whole Fruit': { slug: 'whole-fruit', category: 'Brand strategy & packaging', format: 'photo', width: 1070, height: 1470, image: './assets/painting/whole-fruit.webp' },
   Gamut: { slug: 'gamut', category: 'Design tooling & engineering', format: 'screen', width: 860, height: 640 },
 }
 
-const mainProjects = projects.slice(0, 4)
-const secondaryProjects = projects.slice(4)
+const mainProjects = projects.slice(0, 5)
+const secondaryProjects = projects.slice(5)
 // Numbers follow the order on the page, so they can never drift from the data order.
 const numberOf = project => String(projects.indexOf(project) + 1).padStart(2, '0')
 

@@ -6,12 +6,13 @@ import Dialog from './Dialog.jsx'
 import Icon from './Icon.jsx'
 import './case-film.css'
 const ordered = [
-  projects[2],
-  projects[0],
-  projects[1],
-  projects[4],
-  projects[3],
-  projects[5],
+  projects.find(p => p.title === 'Munim'),
+  projects.find(p => p.title === 'Awara'),
+  projects.find(p => p.title === 'Nocturne'),
+  projects.find(p => p.title === 'Furnace'),
+  projects.find(p => p.title === 'The Whole Fruit'),
+  projects.find(p => p.title === 'Tuck'),
+  projects.find(p => p.title === 'Gamut'),
 ]
 const categories = {
   Awara: 'Research / Product systems',
@@ -20,6 +21,7 @@ const categories = {
   Gamut: 'Design tooling / Engineering',
   'The Whole Fruit': 'Brand strategy / Packaging',
   Tuck: 'Behaviour design / Mobile',
+  Furnace: 'Trust / Developer tooling',
 }
 
 function ProjectBadge({ title }) {
