@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { scrollToTarget } from '../lib/motion.js'
 import Icon from './Icon.jsx'
+import ContactFilm from './ContactFilm.jsx'
 const email = 'vyommehta197@gmail.com'
 export default function FooterExit() {
   const [copyStatus, setCopyStatus] = useState('')
@@ -62,6 +63,7 @@ export default function FooterExit() {
           </a>
         </div>
       </div>
+      <ContactFilm />
       <div className="contact-address">
         <a href={'mailto:' + email}>{email}</a>
         <button

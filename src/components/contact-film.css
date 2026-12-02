@@ -1,0 +1,77 @@
+/* The About and contact films: a dark panel, the film edge to edge, quiet controls under it.
+   The panel is sized from the screen height too, so the whole frame and its buttons fit under the top menu. */
+.contact-film {
+  /* 250px = the buttons row and padding (80), plus the top menu (80) mirrored above and below, so a centred film clears it */
+  width: min(100%, calc((100vh - 250px) * 16 / 9 + 28px));
+  width: min(100%, calc((100svh - 250px) * 16 / 9 + 28px));
+  min-width: min(100%, 320px);
+  margin: 56px auto;
+  background: var(--panel);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+.contact-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: calc(var(--radius-md) - 6px);
+  cursor: pointer;
+}
+.contact-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 4px 2px;
+  color: var(--inverse-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.contact-film button {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--inverse-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.contact-film button:hover {
+  border-color: var(--paper);
+}
+.contact-film button:focus-visible,
+.contact-film summary:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+.contact-film details {
+  margin-left: auto;
+}
+.contact-film summary {
+  cursor: pointer;
+}
+.contact-film details[open] {
+  flex-basis: 100%;
+}
+.contact-film p {
+  margin: 12px 0 4px;
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (max-width: 640px) {
+  .contact-film {
+    margin: 36px auto;
+    padding: 8px;
+  }
+}

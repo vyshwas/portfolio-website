@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useReducedMotion } from '../lib/motion.js'
+import SectionFilm from './SectionFilm.jsx'
 
 export default function About() {
   const root = useRef(null)
@@ -72,6 +73,12 @@ export default function About() {
           </p>
         </div>
       </div>
+      <SectionFilm
+        src="./assets/about-film.mp4"
+        poster="./assets/about-film-poster.jpg"
+        label="A 25-second narrated explainer in flat purple illustration: a drawn character waves, a code puzzle piece joins a design piece, three question cards turn over, a hand holds research, systems, prototype and code on strings, and a chess king casts a long shadow"
+        transcript="Hi, I’m Vishwas. I started in computer science, and moved into design to ask better questions. What should a product do? How should it behave? Why should people trust it? Today I carry those decisions through research, systems, prototypes, and front-end execution. Because an idea is only as good as the way it works."
+      />
       <div className="practice-line">
         <span>Product strategy</span>
         <span>Interaction design</span>
