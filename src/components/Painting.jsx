@@ -1,32 +1,32 @@
 import { useEffect, useRef } from 'react'
-import { createLivingPainting } from '../lib/living-painting.js'
+import { createPrismBloom } from '../lib/prism-bloom.js'
 
 export default function Painting({ calm }) {
   const canvas = useRef(null)
-  const picture = useRef(null)
 
+  // The still image paints first and stays as the fallback; calm mode draws one frame.
   useEffect(() => {
+    // with reduced motion the still picture is the whole thing
     if (calm) return
-    const image = picture.current
-    let cancelled = false
     let dispose
-    const start = () => {
-      if (cancelled || !image.naturalWidth) return
-      dispose = createLivingPainting(canvas.current, image)
-    }
-    // The real image paints first, and remains the fallback on every device.
-    if (image.complete) start()
-    else image.addEventListener('load', start, { once: true })
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      dispose = createPrismBloom(canvas.current)
+    }, { rootMargin: '900px 0px' })
+    near.observe(canvas.current)
     return () => {
-      cancelled = true
-      image.removeEventListener('load', start)
+      near.disconnect()
       dispose?.()
     }
   }, [calm])
 
   return (
     <div className="paint-scene">
-      <img ref={picture} className="paint-still" src="./assets/painting/river-landscape.webp" alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
+      <picture>
+        <source media="(max-width: 767px)" srcSet="./assets/painting/bloom-tall.webp" />
+        <img className="paint-still" src="./assets/painting/bloom-wide.webp" alt="" loading="lazy" decoding="async" />
+      </picture>
       <canvas ref={canvas} className="paint-canvas" aria-hidden="true" />
     </div>
   )

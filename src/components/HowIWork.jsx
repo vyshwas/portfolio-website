@@ -147,7 +147,7 @@ export default function HowIWork() {
   }, [calm])
 
   return (
-    <section id="how-i-work" ref={root} className={'how-i-work' + (calm ? ' is-calm' : '')} aria-labelledby="how-heading" tabIndex={-1}>
+    <section id="how-i-work" ref={root} className={'how-i-work night' + (calm ? ' is-calm' : '')} aria-labelledby="how-heading" tabIndex={-1}>
       <div className="hw-container">
         <header className="hw-heading">
           <h2 id="how-heading">How I <em>work.</em></h2>

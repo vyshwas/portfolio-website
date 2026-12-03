@@ -41,3 +41,17 @@ The optional terminal renders text through React and never injects HTML. Email c
 Run npm run dev for the local preview. Run npm run verify to build and test the production artifact beneath /vyshwas-s-playground/. The verification uses the installed Chrome browser; set CHROME_PATH for another executable. Its screenshots go into .verification/.
 
 No commit, push, or deployment is authorized by this work.
+
+## Natural tech (December 2026) — replaces the earlier visual system and page sequence
+
+**Idea.** One living system. Nothing pretends to be nature: every living thing on the page runs a real rule borrowed from it, in the visitor's browser.
+
+**Sequence.** Garden (night) → About (night) → Selected work (the bloom by night, its petals simulated as flexible, weighted blades) → How I work (night) → Contact (night). The opening is a garden first, with the cosmos embedded quietly (`lib/sky.js`): a hint of the Milky Way, a small far galaxy with a sunflower heart, and some blooms holding a speck of starlight. The pointer shifts the viewpoint and joins nearby star-flowers into constellations; nothing bulges or scales, and nothing in the sky should compete with the flowers.
+
+**Colour.** One palette, defined only in `src/theme.css`: night `#060a09` and night-soft `#0f1715` (grounds), mineral `#e9ece4` (light text and the case-study reading view), pollen `#f2c779` (lead accent), amber `#8a3d0d` (accent on mineral), glow `#68e0c1`, morpho `#8fc4ff`. Flower colours appear only on living things. Product screenshots and films keep their own brand colours.
+
+**Type.** Instrument Serif for display, italic for the one word that matters; Inter for reading; JetBrains Mono only for readings inside specimens.
+
+**Living pieces.** `lib/garden.js` (opening), `lib/prism-bloom.js` (work wall), `lib/specimens/*` (one per project).
+
+**Rules.** Only what is on screen runs. Reduced motion draws one frame. Every live piece has a still image and a button equivalent for its gesture. Nature facts carry a source where one was checked, and are worded as parallels, never as claims about how a project was designed.

@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { useReducedMotion, scrollToTarget } from './lib/motion.js'
 import Nav from './components/Nav.jsx'
-import Hero from './components/PainterlyHero.jsx'
+import Hero from './components/GardenHero.jsx'
 import About from './components/About.jsx'
 import Projects from './components/SelectedWork.jsx'
 import LabReveal from './components/LabReveal.jsx'
@@ -16,7 +16,6 @@ import MagneticCursor from './components/MagneticCursor.jsx'
 
 export default function App() {
   const calm = useReducedMotion()
-  const progress = useRef(null)
   useEffect(() => {
     if (calm) return
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false })
@@ -42,21 +41,12 @@ export default function App() {
         window.__lenis?.resize()
       }
     }
-    const trigger = ScrollTrigger.create({
-      start: 0,
-      end: 'max',
-      onUpdate: (self) => {
-        if (progress.current)
-          progress.current.style.transform = 'scaleX(' + self.progress + ')'
-      },
-    })
     document.fonts.ready.then(refresh)
     window.addEventListener('load', refresh)
     const frame = requestAnimationFrame(refresh)
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
-      trigger.kill()
       window.removeEventListener('load', refresh)
     }
   }, [calm])
@@ -73,7 +63,6 @@ export default function App() {
       >
         Skip to selected work
       </a>
-      <div className="reading-progress" ref={progress} aria-hidden="true" />
       {/* <MagneticCursor /> - Disabled for clarity/performance */}
       <Nav />
       <main id="main">

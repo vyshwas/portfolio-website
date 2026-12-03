@@ -1,0 +1,116 @@
+/* Natural tech. One living system, seen mostly by night. */
+/* The palette, all of it, taken from the garden. Nothing elsewhere should invent a colour.
+   Night and mineral are the two grounds; pollen leads, glow and morpho support;
+   the flower colours belong to living things only (garden, petals, specimens). */
+:root {
+  --night: #060a09;
+  --night-soft: #0f1715;
+  --mineral: #e9ece4;
+  --mineral-deep: #dae0d7;
+  --mist: #a6b8ae;
+  --mist-bright: #d4ded6;
+  --pollen: #f2c779;
+  --amber: #8a3d0d;      /* pollen's ink, for words on mineral */
+  --glow: #68e0c1;
+  --morpho: #8fc4ff;
+
+  --paper: var(--mineral);
+  --ink: #0c1411;
+  --muted: #45534c;
+  --surface: var(--mineral-deep);
+  --rule: rgba(12, 20, 17, .14);
+  --obsidian: var(--night);
+  --panel: var(--night-soft);
+  --slate: #7d9087;
+  --inverse-muted: var(--mist);
+  --inverse-rule: rgba(233, 236, 228, .16);
+  --amber-glow: var(--pollen);
+  --cyan-bright: var(--pollen);
+  --cyan-deep: var(--amber);
+  --coral-warm: var(--amber);
+  --twilight: #3d6a8c;
+  --color-void: var(--night);
+  --color-bone: var(--mineral);
+  --color-panel: var(--night-soft);
+  --color-titanium: #45534c;
+  --color-cyan: var(--pollen);
+  --paint-sky: var(--mineral-deep);
+  --paint-ink: var(--ink);
+  --paint-muted: #33423b;
+  --paint-paper: var(--mineral);
+  --paint-poppy: var(--amber);
+  --paint-pollen: var(--pollen);
+  --paint-rule: color-mix(in srgb, var(--paint-ink) 32%, transparent);
+  --paint-wash: color-mix(in srgb, var(--paint-sky) 86%, transparent);
+}
+html { background: var(--night); }
+body { background: var(--paper); }
+::selection { background: var(--pollen); color: var(--night); }
+
+/* ---- night: the same tokens, turned over for one stretch of the page ---- */
+.night {
+  --paper: var(--night);
+  --ink: var(--mineral);
+  --muted: var(--mist);
+  --surface: var(--night-soft);
+  --rule: rgba(233,236,228, .14);
+  --paint-ink: var(--mineral);
+  --paint-muted: var(--mist);
+  --paint-poppy: var(--pollen);
+  --cyan-deep: var(--pollen);
+  background: var(--night);
+  color: var(--ink);
+  color-scheme: dark;
+}
+section.night.about-section { background: radial-gradient(ellipse 70% 45% at 85% 0%, rgba(104, 224, 193, .09), transparent 70%), var(--night); }
+.night .button-dark { background: var(--ink); color: var(--night); border-color: var(--ink); }
+.night .button-dark:hover { background: var(--pollen); border-color: var(--pollen); }
+.night .about-heading em.reveal-ink { background-image: linear-gradient(var(--pollen), var(--pollen)), linear-gradient(var(--muted), var(--muted)); }
+
+/* how I work: roots */
+section.night.how-i-work { --hw-mount: var(--night-soft); border-top: 0; }
+footer.night.contact-section { border-top: 1px solid var(--rule); }
+.night .hw-art { background: var(--night-soft); }
+.night .hw-rail-fill { background: var(--glow); box-shadow: 0 0 14px var(--glow); }
+.night .hw-num, .night .hw-pnum { color: var(--glow); }
+.night .hw-habit::before { box-shadow: inset 0 0 0 2px var(--glow); }
+
+/* contact: back to night, with the garden's colours rising from the ground */
+footer.night.contact-section { background: radial-gradient(ellipse 60% 36% at 20% 100%, rgba(143, 196, 255, .14), transparent 70%), radial-gradient(ellipse 55% 34% at 82% 100%, rgba(242, 199, 121, .14), transparent 70%), var(--night); }
+.night.contact-section h2 em { color: var(--pollen); }
+.night .contact-film { background: var(--night-soft); border: 1px solid var(--rule); }
+
+/* over night sections the header is dark glass too */
+.site-header.on-night { background: rgba(8, 14, 11, .72); color: var(--mineral); border-color: rgba(233,236,228, .12); backdrop-filter: blur(14px); }
+.site-header.on-night .wordmark img { filter: invert(1); }
+.site-header.on-night .nav-actions, .site-header.on-night a, .site-header.on-night button { color: inherit; }
+
+/* ---- case study: the parallel in nature ---- */
+.case-nature {
+  display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 32px; align-items: start;
+  margin: 56px 0 24px; padding: 28px; border-radius: var(--radius-lg); background: var(--night); color: var(--mineral);
+}
+.case-nature h4 { grid-column: 1 / -1; font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1.15; }
+.case-nature img { width: 100%; height: auto; border-radius: var(--radius-md); }
+.case-nature p { max-width: 58ch; font-size: 15px; line-height: 1.7; margin-bottom: 14px; color: var(--mist-bright); }
+.project-workspace .case-nature p { color: var(--mist-bright); }
+.case-nature a { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; color: var(--glow); text-decoration: underline; text-underline-offset: 3px; }
+.case-nature a .icon { width: 14px; height: 14px; }
+@media (max-width: 767px) {
+  .case-nature { grid-template-columns: 1fr; padding: 20px; }
+  .case-nature img { max-width: 240px; }
+}
+
+/* ---- fixes found on review ---- */
+header.site-header.on-cover { background: rgba(8, 14, 11, .42); color: var(--mineral); border-color: rgba(233,236,228, .12); backdrop-filter: blur(14px); }
+.night .contact-film button { color: var(--mineral); border-color: rgba(233,236,228, .3); }
+.night .contact-film button:hover { border-color: var(--mineral); }
+.night .contact-film p { color: var(--mist-bright); }
+/* a pool of light on the wall, so the words never fight the leaf shadows */
+.museum .gallery-heading { position: relative; isolation: isolate; }
+.museum .gallery-heading::before {
+  content: ''; position: absolute; z-index: -1; inset: -40px 12% -10px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(6, 10, 9, .9) 35%, transparent);
+}
+
+header.site-header.on-cover .wordmark img, .site-header.on-night .wordmark img { filter: invert(1) brightness(1.4); }

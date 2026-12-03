@@ -20,7 +20,7 @@ export default function FooterExit() {
   return (
     <footer
       id="contact"
-      className="contact-section page-gutter"
+      className="contact-section page-gutter night"
       aria-labelledby="contact-heading"
     >
       <div className="contact-top">

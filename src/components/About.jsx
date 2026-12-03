@@ -47,7 +47,7 @@ export default function About() {
     <section
       id="about"
       ref={root}
-      className="about-section page-gutter"
+      className="about-section page-gutter night"
       aria-labelledby="about-heading"
     >
       <div className="about-rule" aria-hidden="true" />

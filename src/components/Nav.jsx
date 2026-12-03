@@ -27,7 +27,7 @@ export default function Nav() {
     const ordered = ['hero', 'about', 'experiments', 'how-i-work', 'contact']
     let offsets = []
     const update = () => {
-      const position = window.scrollY + window.innerHeight * 0.3
+      const position = window.scrollY + 130
       const current = offsets.findLast((item) => item.top <= position)
       setActive(current?.id || 'hero')
     }
@@ -65,7 +65,7 @@ export default function Nav() {
   }
 
   return (
-    <header className={'site-header ' + (active === 'hero' ? 'on-cover' : '')}>
+    <header className={'site-header ' + (active === 'hero' ? 'on-cover' : 'on-night')}>
       <a
         className="wordmark"
         href="#hero"

@@ -1,3 +1,4 @@
+import { nature } from '../data/nature.js'
 import { useLayoutEffect, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useReducedMotion } from '../lib/motion.js'
@@ -258,6 +259,21 @@ export function ProjectWorkspace({ project, mode, onMode, onClose, onNext }) {
               </ul>
             </section>
           </div>
+          {nature[project.title] && (
+            <aside className="case-nature">
+              <h4>A parallel in nature: {nature[project.title].from.toLowerCase()}</h4>
+              <img src={'./assets/specimens/' + nature[project.title].slug + '.webp'} alt={nature[project.title].alt} loading="lazy" />
+              <div>
+                <p>{nature[project.title].parallel}</p>
+                <p>{nature[project.title].echo}</p>
+                {nature[project.title].source && (
+                  <a href={nature[project.title].source.href} target="_blank" rel="noopener noreferrer">
+                    {nature[project.title].source.label} <Icon name="external" />
+                  </a>
+                )}
+              </div>
+            </aside>
+          )}
           <button className="next-project" onClick={onNext}>
             <span>Next project</span>
             <Icon name="arrow" />

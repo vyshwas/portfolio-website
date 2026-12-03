@@ -4,7 +4,7 @@
 .selected-work {
   --work-ink: var(--paint-ink);
   --work-muted: var(--paint-muted);
-  --work-mount: #f0f1e8;
+  --work-mount: var(--mineral-deep);
   --work-rule: color-mix(in srgb, var(--work-ink) 22%, transparent);
   --work-hover: color-mix(in srgb, var(--work-ink) 6%, var(--paper));
   position: relative;

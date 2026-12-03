@@ -34,9 +34,6 @@ export default function PainterlyHero() {
         .from('.paint-reveal', {
           y: 24, opacity: 0, duration: 1.05, stagger: 0.11, clearProps: 'all',
         }, 0.6)
-        .from('.paint-flora-depth', {
-          y: 70, rotation: 4, opacity: 0, duration: 1.6, clearProps: 'all',
-        }, 0.65)
 
       // A small change of perspective as the visitor leaves the painting.
       // The hero stays in normal flow; selected work remains one click away.
@@ -90,18 +87,6 @@ export default function PainterlyHero() {
             Résumé <Icon name="external" />
           </a>
         </div>
-      </div>
-      <div className="paint-flora-depth" aria-hidden="true">
-        <img
-          className="paint-flora"
-          src="./assets/painting/poppies.webp"
-          srcSet="./assets/painting/poppies-640.webp 640w, ./assets/painting/poppies-960.webp 960w, ./assets/painting/poppies.webp 1254w"
-          sizes="(max-width: 767px) 270px, (max-width: 1023px) 40vw, clamp(280px, 32vw, 560px)"
-          alt="" width="1254" height="1254" decoding="async"
-        />
-      </div>
-      <div className="paint-petals" aria-hidden="true">
-        {Array.from({ length: 7 }, (_, index) => <i key={index} />)}
       </div>
       <div className="paint-wipe" aria-hidden="true">
         {Array.from({ length: 6 }, (_, index) => <span key={index} />)}

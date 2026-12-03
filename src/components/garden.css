@@ -1,0 +1,87 @@
+/* The opening: night, a seed, a valley that grows, then the words. */
+.garden-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+  padding: 88px 20px 40px;
+  background: var(--night);
+  color: var(--mineral);
+  text-align: center;
+}
+.garden-scene, .garden-scene > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.garden-scene { z-index: -2; }
+.garden-scene img { object-fit: cover; }
+.garden-scene canvas { opacity: 0; }
+.garden-scene canvas[data-active='true'] { opacity: 1; }
+/* once the live garden is drawing, the still behind it must not show through the growth */
+.garden-scene:has(canvas[data-active='true']) img { visibility: hidden; }
+.garden-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 46%, rgba(4, 7, 6, .72), transparent 100%),
+    linear-gradient(rgba(4, 7, 6, .55), transparent 18%, transparent 82%, rgba(4, 7, 6, .6));
+}
+.garden-copy { align-self: center; max-width: 900px; }
+.garden-role { text-align: center; font-size: 13px; letter-spacing: .02em; color: var(--mist-bright); margin-bottom: 22px; }
+.garden-title {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 6.4vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+  max-width: 11em;
+  margin: 0 auto;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .55);
+}
+.garden-title span { display: inline-block; }
+.garden-title .is-key { font-style: italic; color: var(--pollen); padding-right: .06em; }
+.garden-line { text-align: center; max-width: 46ch; margin: 24px auto 0; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.6; color: var(--mist-bright); }
+.garden-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.garden-actions > * {
+  display: inline-flex; align-items: center; gap: 18px; min-height: 50px; padding: 0 22px;
+  border: 1px solid rgba(233,236,228, .35); border-radius: 999px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.garden-primary { background: var(--mineral); color: #0a100d; }
+.garden-primary:hover { background: transparent; color: var(--mineral); }
+.garden-secondary { background: rgba(5, 8, 7, .5); backdrop-filter: blur(8px); color: var(--mineral); }
+.garden-secondary:hover { background: rgba(233,236,228, .14); }
+.garden-actions .icon { width: 17px; height: 17px; }
+.garden-actions > :focus-visible { outline: 2px solid var(--pollen); outline-offset: 3px; }
+
+/* the seed turns while the ground is bare, then gives way to the words */
+.garden-seed { position: absolute; top: 50%; left: 50%; width: 46px; margin: -23px 0 0 -23px; fill: var(--mineral); opacity: .55; transition: opacity .6s, transform .9s var(--ease); animation: seed-turn 2.4s linear infinite; }
+@keyframes seed-turn { to { rotate: 360deg; } }
+.garden-hero.is-grown .garden-seed { opacity: 0; transform: scale(2.2); }
+
+.garden-role, .garden-title span, .garden-line, .garden-actions { opacity: 0; translate: 0 18px; filter: blur(8px); transition: opacity .9s, translate .9s var(--ease), filter .9s; }
+.garden-title span { transition-delay: calc(var(--i) * 80ms); }
+.garden-line { transition-delay: .55s; }
+.garden-actions { transition-delay: .7s; }
+.garden-hero.is-grown :is(.garden-role, .garden-title span, .garden-line, .garden-actions) { opacity: 1; translate: 0 0; filter: none; }
+/* keyboard users who tab in early still see what they are on */
+.garden-actions:focus-within { opacity: 1; translate: 0 0; filter: none; }
+.garden-hero.is-calm * { transition: none; animation: none; }
+
+/* over the garden the header is dark glass */
+.site-header.on-cover { background: rgba(8, 14, 11, .42); color: var(--mineral); border-color: rgba(233,236,228, .12); backdrop-filter: blur(14px); }
+.on-cover .wordmark img { filter: invert(1); }
+
+@media (max-width: 767px) {
+  .garden-hero { padding-bottom: 28px; }
+  .garden-role { font-size: 12px; }
+  .garden-title { font-size: clamp(42px, 12vw, 60px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-hero * { transition: none !important; animation: none !important; }
+}

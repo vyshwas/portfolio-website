@@ -1,10 +1,10 @@
 @import 'tailwindcss' source(none);
 @theme {
-  --color-void: #121212;
-  --color-bone: #f7f6f3;
-  --color-panel: #1a1a1a;
-  --color-titanium: #555555;
-  --color-cyan: #00f0ff;
+  --color-void: #060a09;
+  --color-bone: #e9ece4;
+  --color-panel: #0f1715;
+  --color-titanium: #45534c;
+  --color-cyan: #f2c779;
   --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -18,20 +18,8 @@
 }
 
 :root {
-  --paper: #f7f6f3;
-  --ink: #100f13;
-  --obsidian: #0c0a10;
-  --panel: #14121a;
-  --surface: #eceae5;
-  --muted: #5e5968;
-  --slate: #8b8599;
 
-  /* Color palette extracted from reference (LYNIQ / Digital Design Studio) */
-  --amber-glow: #fbdd7e;
-  --cyan-bright: #97fafb;
-  --cyan-deep: #3698c7;
-  --coral-warm: #bc3d36;
-  --twilight: #7c759e;
+  /* colours are defined in theme.css */
 
   /* Theme accents */
   --accent: var(--cyan-bright);
@@ -40,9 +28,6 @@
   --accent-azure: var(--cyan-deep);
   --accent-coral: var(--coral-warm);
 
-  --rule: rgba(16, 15, 19, 0.1);
-  --inverse-rule: rgba(247, 246, 243, 0.15);
-  --inverse-muted: #9e9ba8;
   --radius-sm: 4px;
   --radius-md: 10px;
   --radius-lg: 20px;
@@ -370,7 +355,7 @@ input {
 .hero-bg-mesh {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(247, 246, 243, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(233,236,228, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
   pointer-events: none;
   opacity: 0.7;
@@ -381,8 +366,8 @@ input {
   inset: 0;
   z-index: 2;
   background: 
-    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(20, 17, 16, 0.25) 0%, rgba(20, 17, 16, 0.8) 65%, rgba(20, 17, 16, 0.98) 100%),
-    linear-gradient(180deg, rgba(20, 17, 16, 0.7) 0%, transparent 25%, transparent 75%, rgba(20, 17, 16, 0.95) 100%);
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(15,23,21, 0.25) 0%, rgba(15,23,21, 0.8) 65%, rgba(15,23,21, 0.98) 100%),
+    linear-gradient(180deg, rgba(15,23,21, 0.7) 0%, transparent 25%, transparent 75%, rgba(15,23,21, 0.95) 100%);
 }
 .hero-telemetry-layer {
   position: absolute;
@@ -401,9 +386,9 @@ input {
   letter-spacing: 0.12em;
   padding: 8px 12px;
   border-radius: 4px;
-  background: rgba(20, 17, 16, 0.45);
+  background: rgba(15,23,21, 0.45);
   backdrop-filter: blur(4px);
-  border: 1px solid rgba(247, 246, 243, 0.08);
+  border: 1px solid rgba(233,236,228, 0.08);
   color: var(--inverse-muted);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   transition: opacity 0.3s;
@@ -421,7 +406,7 @@ input {
 }
 .telemetry-meta {
   font-size: 7.5px;
-  color: rgba(247, 246, 243, 0.45);
+  color: rgba(233,236,228, 0.45);
   letter-spacing: 0.14em;
 }
 .telemetry-awara {
@@ -482,7 +467,7 @@ input {
   transform: translate(-50%, -50%);
   border-radius: 20px / 24px;
   overflow: hidden;
-  background: #060606;
+  background: var(--night);
   z-index: 1;
   display: block;
 }
@@ -694,7 +679,7 @@ input {
 .archive-section {
   position: relative;
   overflow: hidden;
-  background-color: var(--midnight-obsidian, #0c0a10);
+  background-color: var(--midnight-obsidian, var(--night));
   color: var(--paper);
   padding-top: clamp(60px, 8vw, 120px);
   padding-bottom: clamp(90px, 10vw, 160px);
@@ -735,8 +720,8 @@ input {
   pointer-events: none;
   z-index: 1;
   background: 
-    radial-gradient(ellipse 65% 55% at 28% 38%, rgba(151, 250, 251, 0.06) 0%, transparent 60%),
-    linear-gradient(180deg, #0c0a10 0%, rgba(12, 10, 16, 0.35) 15%, rgba(12, 10, 16, 0.35) 85%, #0c0a10 100%);
+    radial-gradient(ellipse 65% 55% at 28% 38%, rgba(242,199,121, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, rgba(15,23,21, 0.35) 15%, rgba(15,23,21, 0.35) 85%, var(--night) 100%);
 }
 
 .archive-container {
@@ -798,7 +783,7 @@ input {
 .archive-description {
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(247, 246, 243, 0.9);
+  color: rgba(233,236,228, 0.9);
   max-width: 260px;
   margin: 0 0 16px 0;
   font-weight: 400;
@@ -807,7 +792,7 @@ input {
 .archive-subtext {
   font-size: 13px;
   line-height: 1.65;
-  color: rgba(247, 246, 243, 0.65);
+  color: rgba(233,236,228, 0.65);
   max-width: 250px;
   margin: 0;
 }
@@ -863,8 +848,8 @@ input {
   padding: clamp(20px, 2.5vw, 30px);
   background: linear-gradient(
     180deg,
-    rgba(10, 10, 10, 0.88) 0%,
-    rgba(12, 12, 12, 0.94) 100%
+    rgba(15,23,21, 0.88) 0%,
+    rgba(6,10,9, 0.94) 100%
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -2443,7 +2428,7 @@ html[data-motion='reduced'] .draw {
   border-radius: 24px !important;
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(16, 15, 19, 0.08) !important;
+  border: 1px solid rgba(12,20,17, 0.08) !important;
   box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   outline: none;
@@ -2453,8 +2438,8 @@ html[data-motion='reduced'] .draw {
 .archive-card:hover,
 .archive-card:focus-visible {
   transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 20px 48px -12px rgba(12, 10, 16, 0.22), 0 0 0 1px rgba(151, 250, 251, 0.4);
-  border-color: rgba(151, 250, 251, 0.5) !important;
+  box-shadow: 0 20px 48px -12px rgba(15,23,21, 0.22), 0 0 0 1px rgba(242,199,121, 0.4);
+  border-color: rgba(242,199,121, 0.5) !important;
 }
 .archive-card-image {
   width: 100%;
@@ -2480,7 +2465,7 @@ html[data-motion='reduced'] .draw {
   gap: 11px;
   padding: 13px 26px;
   border-radius: var(--radius-pill);
-  background: rgba(12, 10, 16, 0.68);
+  background: rgba(15,23,21, 0.68);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -2497,9 +2482,9 @@ html[data-motion='reduced'] .draw {
 .archive-card:hover .archive-card-center-badge,
 .archive-card:focus-visible .archive-card-center-badge {
   transform: translate(-50%, -50%) scale(1.06);
-  background: rgba(12, 10, 16, 0.88);
+  background: rgba(15,23,21, 0.88);
   border-color: var(--cyan-bright);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(151, 250, 251, 0.35);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(242,199,121, 0.35);
 }
 .archive-badge-icon {
   display: inline-flex;
@@ -2516,8 +2501,8 @@ html[data-motion='reduced'] .draw {
   padding: clamp(20px, 2.5vw, 30px);
   background: linear-gradient(
     180deg,
-    rgba(12, 10, 16, 0.82) 0%,
-    rgba(12, 10, 16, 0.94) 100%
+    rgba(15,23,21, 0.82) 0%,
+    rgba(15,23,21, 0.94) 100%
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -2737,4 +2722,22 @@ footer[id] {
     font-size: 15px !important;
     padding: 10px 20px !important;
   }
+}
+
+/* The hero sets one phrase in poppy ("calm."): section headings below it do the same. */
+.selected-work .gallery-heading h2 em,
+.hw-heading h2 em,
+.contact-section h2 em {
+  color: var(--cyan-deep);
+}
+.about-heading em.reveal-ink {
+  background-image:
+    linear-gradient(var(--cyan-deep), var(--cyan-deep)),
+    linear-gradient(color-mix(in srgb, var(--cyan-deep) 28%, var(--paper)), color-mix(in srgb, var(--cyan-deep) 28%, var(--paper)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-heading em.reveal-ink { -webkit-text-fill-color: var(--cyan-deep); }
+}
+html[data-motion='reduced'] .about-heading em.reveal-ink {
+  -webkit-text-fill-color: var(--cyan-deep);
 }

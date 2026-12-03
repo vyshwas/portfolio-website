@@ -1,0 +1,93 @@
+/* Selected work as a lamp-lit museum wall: one painting forward, the others fanned behind it. */
+.selected-work.museum {
+  /* the card is sized from the screen height too, so card and arrows fit in one view */
+  --card-w: min(380px, 78vw, calc((100svh - 190px) * .58));
+  --card-h: calc(var(--card-w) * 1.56);
+  --gold: var(--pollen);
+  isolation: isolate;
+  overflow: clip;
+  padding: 88px 16px 96px;
+  background: var(--night);
+  color: var(--mineral);
+  border: 0;
+  text-align: center;
+}
+/* the former opening bloom, now the wall the specimens hang on */
+.museum-bloom { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.museum .gallery-heading h2 { font-size: clamp(48px, 5.4vw, 80px); }
+.selected-work.museum .gallery-heading h2 em { color: var(--pollen); }
+.museum .gallery-heading > p { margin: 8px auto 44px; color: var(--mist-bright); text-align: center; }
+
+.museum-stage { position: relative; height: var(--card-h); touch-action: pan-y; }
+.museum-card {
+  position: absolute; top: 0; left: 50%;
+  width: var(--card-w); height: var(--card-h); margin-left: calc(var(--card-w) / -2);
+  border-radius: 22px; overflow: hidden; text-align: left;
+  background: var(--night); color: var(--mineral); box-shadow: 0 34px 70px rgba(0, 0, 0, .6), 0 0 0 1px var(--inverse-rule);
+  transition: transform .65s var(--ease), opacity .5s, filter .5s;
+}
+.museum-card[data-offset='0'] { z-index: 4; }
+.museum-card[data-offset='-1'], .museum-card[data-offset='1'] { z-index: 3; filter: brightness(.7) saturate(.8); cursor: pointer; }
+.museum-card[data-offset='-2'], .museum-card[data-offset='2'] { z-index: 2; opacity: .8; filter: brightness(.5) saturate(.6); cursor: pointer; }
+.museum-card[data-offset='-3'], .museum-card[data-offset='3'] { z-index: 1; opacity: 0; pointer-events: none; }
+.museum-card[data-offset='-1'] { transform: translateX(-62%) scale(.88); }
+.museum-card[data-offset='1'] { transform: translateX(62%) scale(.88); }
+.museum-card[data-offset='-2'] { transform: translateX(-112%) scale(.76); }
+.museum-card[data-offset='2'] { transform: translateX(112%) scale(.76); }
+.museum-card[data-offset='-3'] { transform: translateX(-140%) scale(.66); }
+.museum-card[data-offset='3'] { transform: translateX(140%) scale(.66); }
+.museum-inner { display: flex; flex-direction: column; height: 100%; }
+.museum-art { position: relative; flex: 1; min-height: 0; background: var(--night); }
+.specimen, .specimen > img, .specimen > canvas, .museum-screens { position: absolute; inset: 0; width: 100%; height: 100%; }
+.specimen > img, .museum-screens { object-fit: cover; }
+.specimen > canvas { opacity: 0; touch-action: pan-y; cursor: crosshair; }
+.specimen > canvas[data-live='true'] { opacity: 1; }
+.museum-screens { object-fit: contain; padding: 14px; background: var(--night-soft); }
+.specimen-act, .museum-flip {
+  position: absolute; z-index: 1; top: 12px; min-height: 34px; padding: 0 13px;
+  border: 1px solid rgba(233,236,228, .24); border-radius: 999px;
+  background: rgba(10, 15, 16, .72); backdrop-filter: blur(8px); color: var(--mineral);
+  font-size: 11px; font-weight: 500; cursor: pointer;
+}
+.specimen-act { left: 12px; }
+.museum-flip { right: 12px; }
+.museum-card:not([data-offset='0']) .museum-flip { display: none; }
+.museum-label { padding: 14px 18px 16px; background: linear-gradient(var(--night-soft), var(--night)); }
+.museum-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.museum-title h3 { font-family: var(--font-display); font-size: clamp(22px, calc(var(--card-w) * .08), 30px); font-weight: 400; line-height: 1.1; }
+.museum-title span { font-size: 11px; color: var(--mist); }
+.museum-line { margin-top: 6px; font-size: 13px; font-style: italic; line-height: 1.45; color: var(--mist-bright); }
+.museum-facts { margin-top: 8px; font-size: 11px; line-height: 1.5; color: var(--mist); }
+.museum-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.museum-actions > * {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px;
+  border: 1px solid rgba(233,236,228, .3); border-radius: 999px; background: transparent;
+  color: inherit; font-size: 12px; font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.museum-actions .museum-study { background: var(--mineral); border-color: var(--mineral); color: var(--night); }
+.museum-actions .icon { width: 15px; height: 15px; }
+
+.museum-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 34px; }
+.museum-step, .museum-now {
+  border: 1px solid rgba(233,236,228, .22); border-radius: 999px;
+  background: rgba(10, 15, 16, .82); backdrop-filter: blur(12px); color: var(--mineral);
+}
+.museum-step { display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
+.museum-step .icon { width: 18px; height: 18px; }
+.museum-step.is-back .icon { transform: rotate(180deg); }
+.museum-now { min-width: min(240px, 52vw); text-align: center; padding: 7px 22px; line-height: 1.35; }
+.museum-now strong { display: block; font-size: 14px; font-weight: 600; }
+.museum-now span { font-size: 11px; color: var(--mist); }
+.museum-dots { display: flex; justify-content: center; width: max-content; margin: 14px auto 0; padding: 0 8px; border-radius: 999px; background: rgba(10, 15, 16, .82); }
+.museum-dots button { width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; }
+.museum-dots button::before { content: ''; display: block; width: 7px; height: 7px; margin: auto; border-radius: 50%; background: rgba(233,236,228, .32); }
+.museum-dots button[aria-current]::before { background: var(--mineral); transform: scale(1.3); }
+.museum button:focus-visible, .museum a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .selected-work.museum { --card-w: min(300px, 76vw); --card-h: calc(var(--card-w) * 1.72); padding: 64px 0 72px; }
+  .museum .gallery-heading { padding-inline: 20px; }
+}
+.selected-work.is-calm .museum-card, .selected-work.is-calm .museum-wall img { transition: none; }
+.museum .museum-label p, .museum-now { text-align: left; }
+.museum .museum-now { text-align: center; margin: 0; }
+.museum .museum-now span { display: block; }
