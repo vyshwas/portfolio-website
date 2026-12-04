@@ -1,0 +1,66 @@
+/* Claude Wrapped: a side project shown as a phone you can play in place.
+   The section stays in the site's night palette; the colour lives inside the phone. */
+.wrapped {
+  padding: 120px var(--gutter) 140px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 88px;
+}
+.wr-container {
+  max-width: 1400px; margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px 96px; align-items: center;
+}
+.wr-kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
+.wrapped h2 {
+  margin-top: 18px; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(52px, 6.4vw, 96px); line-height: 1.02; letter-spacing: -.045em;
+}
+.wrapped h2 em { font-style: italic; color: var(--pollen); }
+.wr-lede { max-width: 46ch; margin-top: 24px; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; letter-spacing: -.02em; color: var(--mist); }
+
+.wr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); gap: 0 40px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.wr-stats div { display: flex; flex-direction: column-reverse; gap: 8px; }
+.wr-stats dd { font-family: var(--font-display); font-size: clamp(36px, 3.4vw, 52px); line-height: 1; letter-spacing: -.03em; color: var(--mineral); }
+.wr-stats dd small { font-size: .5em; color: var(--mist); margin-left: 2px; }
+.wr-stats dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .04em; color: var(--mist); }
+
+.wr-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 40px; }
+.wr-play {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: var(--radius-pill);
+  background: var(--pollen); color: var(--night); font-size: 15px; font-weight: 500; letter-spacing: -.01em;
+  transition: background .25s var(--ease), transform .3s var(--ease);
+}
+.wr-play:hover { background: var(--mineral); transform: translateY(-2px); }
+.wr-open { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mineral); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule); }
+.wr-open:hover { text-decoration-color: currentColor; }
+.wr-open .icon { width: 14px; height: 14px; }
+
+/* the phone */
+.wr-phone {
+  position: relative; width: clamp(280px, 26vw, 380px); aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg); overflow: hidden; background: var(--night-soft);
+  outline: 1px solid var(--rule); outline-offset: 10px;
+}
+.wr-phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+.wr-poster { display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: none; }
+.wr-poster img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.wr-poster:hover img { transform: scale(1.03); }
+.wr-poster-play {
+  /* sits in the empty coral under the star, clear of the title */
+  position: absolute; left: 25%; top: 41%; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  display: grid; place-items: center; border-radius: var(--radius-pill);
+  background: var(--night); color: var(--mineral); transition: transform .3s var(--ease), background .25s var(--ease);
+}
+.wr-poster-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.wr-poster:hover .wr-poster-play { transform: scale(1.08); background: var(--pollen); color: var(--night); }
+.wr-poster:focus-visible { outline: 2px solid var(--pollen); outline-offset: -4px; }
+
+@media (max-width: 899px) {
+  .wrapped { padding-block: 88px 104px; }
+  .wr-container { grid-template-columns: 1fr; }
+  .wr-phone { width: min(100%, 360px); justify-self: center; }
+  .wr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr-poster img, .wr-poster-play, .wr-play { transition: none; }
+  .wr-poster:hover img { transform: none; }
+}

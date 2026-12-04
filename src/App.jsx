@@ -11,6 +11,7 @@ import Projects from './components/SelectedWork.jsx'
 import LabReveal from './components/LabReveal.jsx'
 import Bento from './components/Bento.jsx'
 import HowIWork from './components/HowIWork.jsx'
+import Wrapped from './components/Wrapped.jsx'
 import FooterExit from './components/FooterExit.jsx'
 import MagneticCursor from './components/MagneticCursor.jsx'
 
@@ -70,6 +71,7 @@ export default function App() {
         <About />
         <Projects />
         <HowIWork />
+        <Wrapped />
         {/* <LabReveal /> - Disabled for clarity/performance */}
         {/* <Bento /> - Disabled for clarity/performance */}
       </main>

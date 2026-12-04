@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude Wrapped 2026</title>
+<meta name="description" content="A year with Claude, told in stories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#121010; --paper:#F3EEE6; --coral:#FF5B36; --acid:#D6FF3D; --cobalt:#2B3CFF;
+  --butter:#FFC93C; --forest:#0C3A2B; --pink:#FF9EC4; --mint:#3DE5A6; --sky:#A3D8FF; --clay:#A3300F;
+
+  --r-pill:999px; --r-sm:1.6cqw; --r-md:3.2cqw; --r-lg:28px;
+
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.75,0,.2,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+
+  --f-display:"Archivo", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, monospace;
+  color-scheme:dark;
+}
+.t-coral {--bg:var(--coral); --fg:var(--ink);   --ac:var(--acid);   --ac2:var(--paper)}
+.t-ink   {--bg:var(--ink);   --fg:var(--paper); --ac:var(--coral);  --ac2:var(--acid)}
+.t-acid  {--bg:var(--acid);  --fg:var(--ink);   --ac:var(--cobalt); --ac2:var(--coral)}
+.t-cobalt{--bg:var(--cobalt);--fg:var(--paper); --ac:var(--acid);   --ac2:var(--coral)}
+.t-butter{--bg:var(--butter);--fg:var(--ink);   --ac:var(--coral);  --ac2:var(--cobalt)}
+.t-forest{--bg:var(--forest);--fg:var(--paper); --ac:var(--acid);   --ac2:var(--coral)}
+.t-pink  {--bg:var(--pink);  --fg:var(--ink);   --ac:var(--cobalt); --ac2:var(--coral)}
+.t-mint  {--bg:var(--mint);  --fg:var(--ink);   --ac:var(--coral);  --ac2:var(--cobalt)}
+.t-sky   {--bg:var(--sky);   --fg:var(--ink);   --ac:var(--coral);  --ac2:var(--cobalt)}
+.t-paper {--bg:var(--paper); --fg:var(--ink);   --ac:var(--cobalt); --ac2:var(--coral)}
+.t-clay  {--bg:var(--clay);  --fg:var(--paper); --ac:var(--acid);   --ac2:var(--butter)}
+
+/* ============ PAGE ============ */
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%}
+body{background:var(--ink); color:var(--paper); font-family:var(--f-display); -webkit-font-smoothing:antialiased; overflow:hidden}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+:focus-visible{outline:3px solid var(--acid); outline-offset:3px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+.app{height:100svh; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:40px; padding:16px}
+.nav{justify-self:end; width:56px; height:56px; border-radius:var(--r-pill); display:grid; place-items:center;
+  background:color-mix(in srgb, var(--paper) 9%, transparent); transition:background .25s, transform .4s var(--ease-out)}
+.nav-next{justify-self:start}
+.nav:hover{background:color-mix(in srgb, var(--paper) 18%, transparent); transform:scale(1.08)}
+.nav svg{width:22px; height:22px}
+.hint{position:fixed; bottom:18px; left:0; right:0; text-align:center; font:500 12px/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:color-mix(in srgb, var(--paper) 40%, transparent)}
+
+/* ============ STAGE ============ */
+.stage{position:relative; height:min(calc(100svh - 72px), 900px); aspect-ratio:9/16; border-radius:var(--r-lg);
+  overflow:hidden; container-type:size; background:var(--bg); color:var(--fg); user-select:none; -webkit-user-select:none;
+  touch-action:manipulation; transition:background .6s}
+.slides{position:absolute; inset:0}
+.slide{position:absolute; inset:0; background:var(--bg); color:var(--fg); visibility:hidden; overflow:hidden;
+  display:flex; flex-direction:column; padding:19cqw 7cqw 9cqw}
+.slide.is-prev{visibility:visible; z-index:1}
+.slide.is-active{visibility:visible; z-index:2; animation:wipeUp .8s var(--ease-io) both}
+.slide.is-active.back{animation-name:wipeDown}
+@keyframes wipeUp{from{clip-path:inset(100% 0 0 0 round 0)} to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeDown{from{clip-path:inset(0 0 100% 0)} to{clip-path:inset(0 0 0 0)}}
+.slide > .content{position:relative; z-index:3; display:flex; flex-direction:column; flex:1; min-height:0}
+.end{justify-content:flex-end}
+.grow{flex:1}
+
+.grain{position:absolute; inset:0; z-index:6; pointer-events:none; opacity:.55; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ============ CHROME ============ */
+.chrome{position:absolute; top:0; left:0; right:0; z-index:10; padding:3.4cqw 4cqw 0; color:var(--fg); transition:color .5s}
+.segs{display:flex; gap:1cqw}
+.seg{flex:1; height:max(3px, .8cqw); border-radius:var(--r-pill); overflow:hidden; background:color-mix(in srgb, currentColor 28%, transparent)}
+.seg i{display:block; height:100%; background:currentColor; transform:scaleX(0); transform-origin:left}
+.seg.done i{transform:scaleX(1)}
+.seg.now i{animation:fill var(--dur,8s) linear forwards}
+.stage.paused .seg.now i{animation-play-state:paused}
+.seg.hold i{transform:scaleX(1); animation:none}
+@keyframes fill{to{transform:scaleX(1)}}
+.toprow{display:flex; justify-content:space-between; align-items:center; margin-top:3cqw}
+.brand{display:flex; align-items:center; gap:1.8cqw; font:700 3cqw/1 var(--f-mono); letter-spacing:.06em; text-transform:uppercase}
+.brand svg{width:5cqw; height:5cqw; animation:spin 14s linear infinite}
+.ctrls{display:flex; gap:1.4cqw}
+.ctrls button{width:max(36px,9cqw); height:max(36px,9cqw); border-radius:var(--r-pill); display:grid; place-items:center;
+  background:color-mix(in srgb, currentColor 12%, transparent); transition:transform .4s var(--ease-out), background .2s}
+.ctrls button:hover{transform:scale(1.1); background:color-mix(in srgb, currentColor 22%, transparent)}
+.ctrls svg{width:45%; height:45%}
+.ctrls svg[hidden]{display:none}
+
+/* ============ TYPE ============ */
+.kicker{font:700 3.1cqw/1.2 var(--f-mono); letter-spacing:.09em; text-transform:uppercase; margin-bottom:4cqw; display:flex; gap:2cqw; align-items:center}
+.kicker::before{content:""; width:2.4cqw; height:2.4cqw; border-radius:var(--r-pill); background:var(--ac); flex:none}
+.t-acid .kicker::before,.t-mint .kicker::before{background:var(--fg)}
+.h1{font-size:17cqw; line-height:.84; font-weight:900; letter-spacing:-.03em}
+.h2{font-size:10.4cqw; line-height:.9; font-weight:850; letter-spacing:-.025em}
+.h3{font-size:6.6cqw; line-height:1; font-weight:800; letter-spacing:-.015em}
+.mega{font-size:36cqw; line-height:.78; font-weight:900; font-stretch:62%; letter-spacing:-.035em; font-variant-numeric:tabular-nums}
+.body{font-size:4.6cqw; line-height:1.28; font-weight:500; max-width:84cqw}
+.body b{font-weight:800}
+.mono{font:600 3cqw/1.35 var(--f-mono); letter-spacing:.02em}
+.dim{opacity:.62}
+.wide{font-stretch:125%}
+.narrow{font-stretch:62%}
+.semi{font-stretch:80%}
+.outline{color:transparent; -webkit-text-stroke:max(1.5px,.5cqw) var(--fg)}
+.ac{color:var(--ac)}
+.mt1{margin-top:2.5cqw}.mt2{margin-top:5cqw}.mt3{margin-top:8cqw}
+
+/* line-mask reveal */
+.ln{display:block; overflow:hidden; padding-bottom:.06em; margin-bottom:-.06em}
+.ln > span{display:inline-block; transform:translateY(108%)}
+:is(.is-active,.is-prev) .ln > span{animation:rise 1s var(--ease-out) var(--dl,0s) both}
+@keyframes rise{from{transform:translateY(108%) skewY(6deg)} to{transform:none}}
+/* width-stretch reveal (Wrapped-style type squeeze) */
+:is(.is-active,.is-prev) .stretch > span{animation:rise 1s var(--ease-out) var(--dl,0s) both, squeeze 1.6s var(--ease-out) var(--dl,0s) both}
+@keyframes squeeze{from{font-stretch:125%} to{font-stretch:62%}}
+.fu{opacity:0}
+:is(.is-active,.is-prev) .fu{animation:fu .9s var(--ease-out) var(--dl,0s) both}
+@keyframes fu{from{opacity:0; transform:translateY(5cqw)} to{opacity:1; transform:none}}
+.pop{opacity:0}
+:is(.is-active,.is-prev) .pop{animation:pop .9s var(--ease-spring) var(--dl,0s) both}
+@keyframes pop{from{opacity:0; transform:scale(.4) rotate(-12deg)} to{opacity:1; transform:scale(1) rotate(var(--rot,0deg))}}
+.d0{--dl:.15s}.d1{--dl:.25s}.d2{--dl:.35s}.d3{--dl:.45s}.d4{--dl:.6s}.d5{--dl:.75s}.d6{--dl:.9s}.d7{--dl:1.05s}
+.d8{--dl:1.2s}.d9{--dl:1.4s}.d10{--dl:1.6s}.d11{--dl:1.8s}.d12{--dl:2s}.d13{--dl:2.3s}.d14{--dl:2.6s}.d15{--dl:3s}
+
+/* ============ SHAPES ============ */
+.shape{position:absolute; z-index:1; pointer-events:none}
+.shape .px{width:100%; height:100%; transform:translate3d(calc(var(--mx,0) * var(--depth,14) * 1px), calc(var(--my,0) * var(--depth,14) * 1px), 0); transition:transform .9s var(--ease-out)}
+.shape .sp{width:100%; height:100%}
+.shape svg{width:100%; height:100%; display:block; overflow:visible}
+:is(.is-active,.is-prev) .shape .sp{animation:shapeIn 1.1s var(--ease-spring) var(--dl,.2s) both}
+@keyframes shapeIn{from{transform:scale(0) rotate(-90deg)} to{transform:none}}
+.shape svg{animation:var(--loop,none)}
+.spin{--loop:spin 22s linear infinite}
+.spin-r{--loop:spin 30s linear infinite reverse}
+.bob{--loop:bob 5s ease-in-out infinite}
+.wob{--loop:wob 7s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-6%)}}
+@keyframes wob{50%{transform:rotate(14deg) scale(1.06)}}
+.c-ac{color:var(--ac)} .c-ac2{color:var(--ac2)} .c-fg{color:var(--fg)}
+.c-ink{color:var(--ink)} .c-paper{color:var(--paper)} .c-acid{color:var(--acid)} .c-coral{color:var(--coral)}
+.c-butter{color:var(--butter)} .c-cobalt{color:var(--cobalt)} .c-pink{color:var(--pink)} .c-sky{color:var(--sky)}
+
+/* ============ COMPONENTS ============ */
+.pill{display:inline-flex; align-items:center; gap:2cqw; align-self:flex-start; padding:3.2cqw 5.2cqw; border-radius:var(--r-pill);
+  background:var(--fg); color:var(--bg); font:800 4cqw/1 var(--f-display); letter-spacing:-.01em; transition:transform .4s var(--ease-out)}
+.pill:hover{transform:scale(1.05) rotate(-1.5deg)}
+.pill svg{width:4.4cqw; height:4.4cqw}
+.pill.ghost{background:transparent; color:var(--fg); box-shadow:inset 0 0 0 max(1.5px,.45cqw) var(--fg)}
+.chips{display:flex; flex-wrap:wrap; gap:1.8cqw}
+.chip{display:inline-flex; gap:1.6cqw; align-items:baseline; padding:2cqw 3.4cqw; border-radius:var(--r-pill);
+  box-shadow:inset 0 0 0 max(1.5px,.4cqw) currentColor; font:700 3.4cqw/1 var(--f-mono)}
+.chip em{font-style:normal; opacity:.6; font-weight:600}
+.chip.solid{background:var(--fg); color:var(--bg); box-shadow:none}
+
+/* marquee */
+.mq-wrap{overflow:hidden; white-space:nowrap}
+.mq{display:inline-flex; animation:mq var(--mqd,16s) linear infinite}
+.mq.rev{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* s0 intro */
+.s0 .sh-a{top:-6cqw; right:-20cqw; width:76cqw; aspect-ratio:1; --depth:26}
+.s0 .sh-b{bottom:-14cqw; right:8cqw; width:40cqw; aspect-ratio:1; --depth:-18}
+.s0 .sh-c{top:58cqh; left:-6cqw; width:22cqw; aspect-ratio:1; --depth:34}
+.s0 .sh-d{top:40cqw; left:8cqw; width:30cqw; aspect-ratio:1.1; --depth:-12}
+.s0 .h1.big{font-size:27cqw}
+.s0 .h1.mid{font-size:19cqw}
+
+/* s1 first words */
+.s1 .sh-a{bottom:-46cqw; left:-10cqw; width:120cqw; aspect-ratio:2/1; --depth:10}
+.s1 .sh-b{top:22cqw; right:6cqw; width:16cqw; aspect-ratio:1; --depth:-24}
+.s1 .h2{font-size:17cqw; line-height:.86}
+.quote{--rot:-3deg; align-self:flex-start; margin-top:7cqw; padding:6cqw 7cqw; border-radius:var(--r-md); background:var(--acid); color:var(--ink);
+  font:700 7.4cqw/1.12 var(--f-mono); letter-spacing:-.03em; max-width:86cqw; position:relative}
+.quote::after{content:""; position:absolute; left:8cqw; bottom:-3.4cqw; width:6cqw; height:6cqw; background:var(--acid); clip-path:polygon(0 0,100% 0,0 100%)}
+.caret{display:inline-block; width:.55em; height:1em; vertical-align:-.12em; margin-left:.1em; background:currentColor; animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* s2 prompts */
+.s2 .sh-a{top:20cqw; right:-10cqw; width:50cqw; aspect-ratio:1; --depth:20}
+.s2 .sh-b{top:62cqw; left:8cqw; width:16cqw; aspect-ratio:1; --depth:-30}
+.s2 .mega{font-size:40cqw; margin:2cqw 0 1cqw -1cqw}
+.dot{display:inline-block; width:.2em; height:.2em; border-radius:var(--r-pill); background:var(--coral); margin-left:.04em}
+:is(.is-active,.is-prev) .dot{animation:pop .8s var(--ease-spring) 1.9s both}
+
+/* apps slide */
+.apps{list-style:none; margin-top:6cqw; display:flex; flex-direction:column; gap:4.4cqw}
+.apps li{display:grid; grid-template-columns:1fr auto; align-items:end; gap:1.8cqw 3cqw}
+.apps .an{font-size:5.4cqw; font-weight:850; letter-spacing:-.01em; line-height:1}
+.apps .an small{display:block; font:600 2.7cqw/1.3 var(--f-mono); margin-top:1cqw; opacity:.75}
+.apps .cnt{font-size:12cqw; font-weight:900; font-stretch:62%; line-height:.8; letter-spacing:-.02em}
+.apps .track{grid-column:1/-1; height:3.6cqw; border-radius:var(--r-pill); background:color-mix(in srgb, var(--fg) 16%, transparent); overflow:hidden}
+.apps .fill{height:100%; width:calc(var(--p) * 100%); min-width:3.6cqw; border-radius:var(--r-pill); transform:scaleX(0); transform-origin:left}
+:is(.is-active,.is-prev) .apps .fill{animation:grow-x 1.2s var(--ease-io) var(--dl,0s) both}
+.src-code{background:var(--ink)} .src-antigravity{background:var(--paper)} .src-opencode{background:var(--cobalt)} .src-claudeai{background:var(--acid)}
+.stack{display:grid; grid-template-columns:repeat(var(--n,6),1fr); gap:2.4cqw; align-items:end; height:30cqw; margin-top:7cqw}
+.stack .bar{gap:1.4cqw}
+.stack .col{width:100%; height:calc(var(--v) * 100%); display:flex; flex-direction:column-reverse; border-radius:var(--r-sm) var(--r-sm) 0 0; overflow:hidden; transform:scaleY(0); transform-origin:bottom}
+.stack .col i{display:block; flex:none; height:calc(var(--h) * 100%)}
+:is(.is-active,.is-prev) .stack .col{animation:grow 1.2s var(--ease-out) var(--dl,0s) both}
+.sapps .sh-a{top:12cqw; right:-12cqw; width:36cqw; aspect-ratio:1; --depth:20}
+
+/* s4 rhythm */
+.bars{display:grid; grid-template-columns:repeat(var(--n,6),1fr); gap:2.4cqw; align-items:end; height:52cqw; margin-top:6cqw}
+.bar{display:flex; flex-direction:column; align-items:center; gap:1.4cqw; height:100%; justify-content:flex-end}
+.bar .v{font:700 2.8cqw/1 var(--f-mono)}
+.bar .col{width:100%; height:calc(var(--v) * 100%); min-height:2px; border-radius:var(--r-sm) var(--r-sm) 0 0; background:color-mix(in srgb, var(--fg) 38%, transparent);
+  transform:scaleY(0); transform-origin:bottom}
+.bar.top .col{background:var(--ac)}
+:is(.is-active,.is-prev) .bar .col{animation:grow 1.2s var(--ease-out) var(--dl,0s) both}
+@keyframes grow{to{transform:scaleY(1)}}
+.bar .m{font:700 2.8cqw/1 var(--f-mono); text-transform:uppercase; letter-spacing:.06em}
+.stat2{display:grid; grid-template-columns:1fr 1fr; gap:5cqw; margin-top:7cqw; padding-top:5cqw; border-top:max(1.5px,.4cqw) solid color-mix(in srgb, var(--fg) 30%, transparent)}
+.stat2 .n{font-size:13cqw; line-height:.85; font-weight:900; font-stretch:62%; letter-spacing:-.02em}
+.stat2 .n.ac{color:var(--ac)}
+.stat2 .l{font:600 2.9cqw/1.35 var(--f-mono); margin-top:2cqw; opacity:.8}
+
+/* s5 clock */
+.clock{width:92cqw; align-self:center; margin:auto 0}
+.clock svg{width:100%; height:auto; display:block; overflow:visible}
+.clock line{stroke:color-mix(in srgb, var(--paper) 30%, transparent); stroke-width:4.6; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:1}
+.clock line.night{stroke:var(--coral)}
+.clock line.peak{stroke:var(--butter)}
+:is(.is-active,.is-prev) .clock line{animation:draw 1.1s var(--ease-out) var(--dl,0s) both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.clock .hl{font:700 6px var(--f-mono); fill:currentColor; opacity:.55; text-anchor:middle; dominant-baseline:middle}
+.clock .big{font:900 30px var(--f-display); font-stretch:62%; fill:var(--coral); text-anchor:middle; letter-spacing:-1px}
+.clock .small{font:700 6.2px var(--f-mono); fill:currentColor; text-anchor:middle; letter-spacing:.4px}
+.clock .moon{fill:var(--butter)}
+.s5 .sh-a{top:16cqw; right:-6cqw; width:22cqw; aspect-ratio:1; --depth:-20}
+
+/* s6 top projects */
+.rank{list-style:none; margin-top:5cqw; display:flex; flex-direction:column; gap:1.2cqw}
+.rank li{position:relative; display:grid; grid-template-columns:13cqw 1fr auto; align-items:center; gap:2cqw; padding:2cqw 3cqw 2cqw 0}
+.rank .rk{font-size:13cqw; line-height:.8; font-weight:900; font-stretch:62%; text-align:center}
+.rank .nm{font-size:6.2cqw; font-weight:850; letter-spacing:-.02em; line-height:1}
+.rank .ct{font:700 3cqw/1 var(--f-mono)}
+.rank li.first{padding:4cqw 4cqw 4cqw 0; margin-bottom:2cqw; color:var(--paper)}
+.rank li.first::before{content:""; position:absolute; inset:0; border-radius:var(--r-md); background:var(--ink); transform:scaleX(0); transform-origin:left; z-index:-1}
+:is(.is-active,.is-prev) .rank li.first::before{animation:grow-x 1s var(--ease-io) .5s both}
+@keyframes grow-x{to{transform:scaleX(1)}}
+.rank li.first .rk{font-size:22cqw; color:var(--coral)}
+.rank li.first .nm{font-size:9cqw; font-stretch:80%}
+.rank li:not(.first) + li:not(.first){border-top:max(1px,.3cqw) solid color-mix(in srgb, var(--fg) 25%, transparent)}
+.s6 .sh-a{top:4cqw; right:-20cqw; width:42cqw; aspect-ratio:1; --depth:18}
+
+/* s7 race */
+.race{margin-top:6cqw}
+.race svg{width:100%; height:auto; display:block; overflow:visible}
+.race polyline{fill:none; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 1; stroke-dashoffset:1}
+:is(.is-active,.is-prev) .race polyline{animation:draw 1.8s var(--ease-io) var(--dl,0s) both}
+.race circle{transform-box:fill-box; transform-origin:center; transform:scale(0)}
+:is(.is-active,.is-prev) .race circle{animation:dotIn .6s var(--ease-spring) var(--dl,0s) both}
+@keyframes dotIn{to{transform:scale(1)}}
+.race .ml{font:700 6.5px var(--f-mono); fill:currentColor; opacity:.65; text-anchor:middle; text-transform:uppercase}
+.race .rl{font:700 6.5px var(--f-mono); fill:currentColor; opacity:.45; text-anchor:end}
+.l1{stroke:var(--acid); fill:var(--acid)} .l2{stroke:var(--coral); fill:var(--coral)} .l3{stroke:var(--butter); fill:var(--butter)}
+.l4{stroke:var(--sky); fill:var(--sky)} .l5{stroke:var(--pink); fill:var(--pink)}
+.race circle.zero{fill:var(--forest); stroke-width:1.6}
+.legend{display:flex; flex-wrap:wrap; gap:2cqw 4cqw; margin-top:5cqw; font:700 3cqw/1 var(--f-mono)}
+.legend span{display:inline-flex; gap:1.6cqw; align-items:center}
+.legend i{width:3cqw; height:3cqw; border-radius:var(--r-pill); display:inline-block}
+.sw1{background:var(--acid)}.sw2{background:var(--coral)}.sw3{background:var(--butter)}.sw4{background:var(--sky)}.sw5{background:var(--pink)}
+
+/* s8 catchphrase */
+.wall{position:absolute; inset:15cqw 0 auto 0; z-index:1; display:flex; flex-direction:column; transform:rotate(-7deg) scale(1.15); transform-origin:center}
+.wall .mq-wrap{font-size:15cqw; line-height:.9; font-weight:900; font-stretch:62%; text-transform:uppercase; letter-spacing:-.02em; word-spacing:.18em}
+.wall .mq span{padding-right:5cqw}
+.wall .o{color:transparent; -webkit-text-stroke:max(1.5px,.45cqw) var(--ink)}
+.wall .f{color:var(--ink)}
+.wall .b{color:var(--cobalt)}
+.s8 .slab{background:var(--pink); margin:0 -7cqw -9cqw; padding:7cqw 7cqw 9cqw; border-top:max(2px,.6cqw) solid var(--ink)}
+.s8 .h1{font-size:20cqw; word-spacing:.12em}
+
+/* s9 yes */
+.s9 .mega{font-size:58cqw; font-stretch:125%; letter-spacing:-.06em; line-height:.75; margin:4cqw 0 4cqw -2cqw}
+.s9 .sh-a{top:46cqw; right:4cqw; width:24cqw; aspect-ratio:1; --depth:-26}
+.s9 .sh-b{top:18cqw; right:30cqw; width:12cqw; aspect-ratio:1; --depth:30}
+.s9 .chip:nth-child(1){--rot:-3deg}.s9 .chip:nth-child(3){--rot:2deg}.s9 .chip:nth-child(5){--rot:-2deg}
+
+/* s10 /model */
+.slot{position:relative; height:24cqw; overflow:hidden; border-radius:var(--r-md); background:var(--ink); color:var(--sky); margin:5cqw 0 6cqw;
+  -webkit-mask-image:linear-gradient(transparent, #000 28%, #000 72%, transparent); mask-image:linear-gradient(transparent, #000 28%, #000 72%, transparent)}
+.slot .reel{display:flex; flex-direction:column; animation:reel 3.2s var(--ease-io) infinite}
+.slot .reel span{height:24cqw; display:flex; align-items:center; padding:0 6cqw; font-size:15cqw; font-weight:900; font-stretch:62%; letter-spacing:-.02em; flex:none}
+@keyframes reel{
+  0%,18%{transform:translateY(0)} 25%,43%{transform:translateY(-24cqw)} 50%,68%{transform:translateY(-48cqw)} 75%,93%{transform:translateY(-72cqw)} 100%{transform:translateY(-96cqw)}}
+.slot .tag{position:absolute; right:5cqw; top:50%; transform:translateY(-50%); font:700 3cqw/1 var(--f-mono); color:var(--paper); opacity:.6}
+.s10 .sh-a{top:14cqw; right:-14cqw; width:46cqw; aspect-ratio:1; --depth:18}
+.s10 .h1 .cmd{font-family:var(--f-mono); font-weight:700; font-size:.62em; letter-spacing:-.06em}
+
+/* s11 behind the scenes */
+.grid4{display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:6cqw; border-top:max(1.5px,.4cqw) solid var(--fg)}
+.grid4 > div{padding:4cqw 0 4.4cqw; border-bottom:max(1.5px,.4cqw) solid var(--fg)}
+.grid4 > div:nth-child(odd){padding-right:4cqw; border-right:max(1.5px,.4cqw) solid var(--fg)}
+.grid4 > div:nth-child(even){padding-left:4cqw}
+.grid4 .n{font-size:15cqw; line-height:.82; font-weight:900; font-stretch:62%; letter-spacing:-.03em}
+.grid4 .l{font:600 3cqw/1.3 var(--f-mono); margin-top:1.6cqw}
+.split{display:flex; height:11cqw; border-radius:var(--r-sm); overflow:hidden; margin-top:2.4cqw; gap:.8cqw}
+.split > div{display:flex; align-items:center; padding:0 3cqw; font:700 3cqw/1 var(--f-mono); white-space:nowrap; transform:scaleX(0); transform-origin:left; flex:none; width:calc(var(--p) * 100%)}
+:is(.is-active,.is-prev) .split > div{animation:grow-x 1.1s var(--ease-io) var(--dl,0s) both}
+.split .a{background:var(--cobalt); color:var(--paper)} .split .b{background:var(--coral); color:var(--ink)} .split .c{background:var(--ink); color:var(--paper)}
+.s11 .sh-a{bottom:-27cqw; right:-17cqw; width:46cqw; aspect-ratio:1; --depth:16}
+
+/* s12 graveyard */
+.grave{list-style:none; margin-top:5cqw}
+.grave li{display:grid; grid-template-columns:auto 1fr auto; gap:3cqw; align-items:baseline; padding:2.5cqw 0; border-bottom:max(1px,.3cqw) solid color-mix(in srgb, var(--paper) 22%, transparent)}
+.grave .nm{font-size:4.7cqw; font-weight:750; line-height:1.2}
+.grave .nm span{background:linear-gradient(var(--coral),var(--coral)) no-repeat 0 60% / 0% max(2px,.6cqw); -webkit-box-decoration-break:clone; box-decoration-break:clone}
+:is(.is-active,.is-prev) .grave .nm span{animation:strike .7s var(--ease-io) var(--dl,0s) both}
+@keyframes strike{to{background-size:100% max(2px,.6cqw)}}
+.grave .meta{font:600 2.7cqw/1 var(--f-mono); opacity:.6; text-align:right; white-space:nowrap}
+.grave .x{display:inline-block; min-width:8cqw; font:800 2.9cqw/1 var(--f-mono); padding:.8cqw 1.4cqw; border-radius:var(--r-pill); background:var(--coral); color:var(--ink); text-align:center; font-weight:800; opacity:1}
+.s12 .sh-a{top:15cqw; right:5cqw; width:20cqw; aspect-ratio:1; --depth:-16}
+
+/* s13 club */
+.s13 .h1{font-size:22cqw; color:var(--acid)}
+.clubs{display:grid; grid-template-columns:1fr 1fr; gap:2.4cqw; margin-top:6cqw}
+.club{padding:3.6cqw; border-radius:var(--r-md); box-shadow:inset 0 0 0 max(1.5px,.4cqw) color-mix(in srgb, var(--paper) 35%, transparent); min-height:22cqw; display:flex; flex-direction:column; justify-content:space-between; gap:2cqw}
+.club .cn{font-size:4.6cqw; font-weight:850; line-height:1; letter-spacing:-.01em; opacity:.55}
+.club .cl{font:600 2.5cqw/1.3 var(--f-mono); opacity:.5}
+.club.me{background:var(--acid); color:var(--ink); box-shadow:none; --rot:-2deg}
+.club.me .cn,.club.me .cl{opacity:1}
+.club svg{width:6cqw; height:6cqw}
+.s13 .sh-a{top:12cqw; right:-18cqw; width:66cqw; aspect-ratio:1; --depth:20}
+.s13 .sh-b{top:48cqw; right:10cqw; width:10cqw; aspect-ratio:1; --depth:-30}
+
+/* s14 summary */
+.s14{padding-bottom:7cqw}
+.card{position:relative; flex:1; display:flex; flex-direction:column; border-radius:var(--r-md); background:var(--ink); color:var(--paper); padding:6cqw; overflow:hidden; min-height:0}
+.card .sh-a{top:2.4cqw; right:3cqw; width:13cqw; aspect-ratio:1; --depth:12}
+.card .hd{font:700 3cqw/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; position:relative; z-index:2}
+.card .mega{font-size:29cqw; line-height:.86; color:var(--coral); margin-top:5cqw; position:relative; z-index:2}
+.card .sub{font-size:5cqw; font-weight:800; margin-top:4cqw}
+.cols{display:grid; grid-template-columns:1.15fr 1fr; gap:5cqw; margin-top:6cqw}
+.cols h4{font:700 2.7cqw/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; opacity:.6; margin-bottom:2.4cqw}
+.cols ol{list-style:none; display:flex; flex-direction:column; gap:1.8cqw}
+.cols li{font-size:4.7cqw; font-weight:800; line-height:1.05; display:flex; gap:2cqw}
+.cols li b{font-stretch:62%; color:var(--coral); width:3cqw; flex:none}
+.cols .val{font-size:7.4cqw; font-weight:900; line-height:.95; letter-spacing:-.02em}
+.cols .val.acid{color:var(--acid)}
+.cols .blk + .blk{margin-top:4.4cqw}
+.cols.two{margin-top:5cqw; margin-bottom:5cqw}
+.cols.two .val{font-size:6cqw}
+.cols .x2{font:700 3cqw/1 var(--f-mono); opacity:.6; vertical-align:middle}
+.statrow{display:grid; grid-template-columns:repeat(3,1fr); gap:3cqw; margin-top:auto; padding-top:5cqw; border-top:max(1px,.3cqw) solid color-mix(in srgb, var(--paper) 25%, transparent)}
+.statrow .n{font-size:8.4cqw; font-weight:900; font-stretch:62%; line-height:.9}
+.statrow .l{font:600 2.5cqw/1.2 var(--f-mono); opacity:.6; margin-top:1cqw}
+.actions{display:flex; gap:2.4cqw; margin-top:4.4cqw; position:relative; z-index:12}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:640px){
+  body{background:var(--ink)}
+  .app{display:block; padding:0}
+  .stage{height:100svh; width:100vw; aspect-ratio:auto; border-radius:0}
+  .nav,.hint{display:none}
+}
+@media (max-height:520px) and (min-width:641px){ .hint{display:none} .stage{height:calc(100svh - 32px)} }
+
+/* ?video: plays itself, full frame, no buttons, for recording */
+.video .app{display:block; padding:0}
+.video .stage{height:100vh; width:100vw; aspect-ratio:auto; border-radius:0}
+.video .nav,.video .hint,.video .ctrls,.video .actions,.video [data-go]{display:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition:none !important}
+  .ln > span,.fu,.pop{opacity:1; transform:none}
+  .mq,.slot .reel{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <button class="nav nav-prev" id="prev" aria-label="Previous story">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+
+  <main class="stage t-coral" id="stage" aria-roledescription="carousel" aria-label="Claude Wrapped 2026">
+    <header class="chrome">
+      <div class="segs" id="segs"></div>
+      <div class="toprow">
+        <div class="brand" id="brand"></div>
+        <div class="ctrls">
+          <button id="pause" aria-label="Pause" aria-pressed="false">
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></svg>
+          </button>
+          <button id="restart" aria-label="Start over">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="slides" id="slides"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <p class="sr" id="status" aria-live="polite"></p>
+  </main>
+
+  <button class="nav nav-next" id="next" aria-label="Next story">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <p class="hint">Tap the sides or use arrow keys · Hold to pause</p>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.WRAPPED;
+if (!D) { document.getElementById("slides").innerHTML = '<div class="slide t-ink is-active"><div class="content end"><p class="h2">No data yet.</p><p class="body mt2">Run <b>node analyze.js</b> in this folder first.</p></div></div>'; return; }
+const H = D.history, L = D.logs;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- helpers ---------- */
+const fmt = (n) => Math.round(n).toLocaleString("en-IN");
+const sum = (a) => a.reduce((s, x) => s + x, 0);
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const ymd = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const short = (d) => `${MON[d.getMonth()]} ${d.getDate()}`;
+const hourName = (h) => h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "AM" : "PM"}`;
+const ln = (txt, d, cls = "") => `<span class="ln ${cls}"><span class="d${d}">${txt}</span></span>`;
+const inSentence = (n) => n === "Job hunt" ? "The job hunt" : n;
+
+/* ---------- shapes ---------- */
+const burstPts = (n, inner) => Array.from({ length: n * 2 }, (_, i) => {
+  const r = i % 2 ? inner : 50, a = (Math.PI * i) / n - Math.PI / 2;
+  return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`; }).join(" ");
+const SVG = {
+  burst:   `<svg viewBox="0 0 100 100"><polygon fill="currentColor" points="${burstPts(12, 33)}"/></svg>`,
+  burst8:  `<svg viewBox="0 0 100 100"><polygon fill="currentColor" points="${burstPts(8, 22)}"/></svg>`,
+  sparkle: `<svg viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></svg>`,
+  circle:  `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="currentColor"/></svg>`,
+  ring:    `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="16"/></svg>`,
+  half:    `<svg viewBox="0 0 200 100"><path fill="currentColor" d="M0 100A100 100 0 0 1 200 100Z"/></svg>`,
+  squig:   `<svg viewBox="0 0 120 60"><path fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" d="M8 30Q20 6 32 30T56 30T80 30T104 30"/></svg>`,
+  flower:  `<svg viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/><circle cx="73" cy="50" r="23"/></g></svg>`,
+  pill:    `<svg viewBox="0 0 100 46"><rect width="100" height="46" rx="23" fill="currentColor"/></svg>`,
+  moon:    `<svg viewBox="0 0 100 100"><path fill="currentColor" d="M64 4A48 48 0 1 0 96 70 38 38 0 1 1 64 4Z"/></svg>`,
+};
+const shape = (kind, pos, color, loop = "", d = 2) =>
+  `<div class="shape ${pos} ${color}" aria-hidden="true"><div class="px"><div class="sp d${d}"><span class="${loop}">${SVG[kind]}</span></div></div></div>`;
+document.getElementById("brand").innerHTML = `${SVG.burst}<span>Claude Wrapped</span>`;
+
+/* ---------- derived numbers ---------- */
+const span = H.spanDays;
+const pages = Math.round(H.words / 250);
+const hoursTotal = sum(H.hours);
+const peakH = H.hours.indexOf(Math.max(...H.hours));
+const lateHours = [0, 1, 2, 3, 4];
+const latePeak = lateHours.reduce((b, h) => H.hours[h] > H.hours[b] ? h : b, 0);
+const nightPct = Math.round(D.persona.nightShare * 100);
+const topMonth = H.months.reduce((b, m) => m.count > b.count ? m : b);
+const topMonthName = MONTH[+topMonth.month.slice(5) - 1];
+const first = new Date(H.firstReal.ts);
+const fH = first.getHours();
+const partOfDay = fH < 12 ? "in the morning" : fH < 17 ? "in the afternoon" : fH < 21 ? "in the evening" : "at night";
+const firstTime = `${(fH % 12) || 12}:${String(first.getMinutes()).padStart(2, "0")}`;
+const streak = H.streak;
+const busy = H.busiestDay;
+const top5 = H.topProjects;
+const p1 = top5[0];
+const club = D.persona.clubs.find((c) => c.id === D.persona.club);
+const clubShort = club.name.replace(/^The /, "");
+
+// The race: rank top-5 projects against each other, month by month
+const order = top5.map((p) => p.name);
+const race = H.sprint.map((s) => {
+  const sorted = [...order].sort((a, b) => (s.counts[b] - s.counts[a]) || order.indexOf(a) - order.indexOf(b));
+  return { month: s.month, rank: Object.fromEntries(sorted.map((n, i) => [n, i + 1])), counts: s.counts };
+});
+const leadOf = (months) => { const t = {}; for (const s of H.sprint.filter((x) => months.includes(+x.month.slice(5)))) for (const n of order) t[n] = (t[n] || 0) + s.counts[n]; return Object.entries(t).sort((a, b) => b[1] - a[1])[0]?.[0]; };
+const summerLead = leadOf([6, 7, 8]), fallLead = leadOf([9, 10, 11, 12]);
+
+const fromD = new Date(L.from), toD = new Date(L.to);
+const models = L.models;
+const modelTotal = sum(models.map((m) => m.count));
+const prettyModel = (id) => id.replace(/^claude-/, "").replace(/-(\d+)-(\d+)$/, " $1.$2").replace(/^\w/, (c) => c.toUpperCase());
+const tokensM = (L.tokens.output / 1e6).toFixed(1) + "M";
+const phrases = H.phrases;
+const catch1 = phrases[0];
+const replies = H.shortReplies.filter((r) => !r.t.startsWith("/")).slice(0, 7);
+const slash = H.slash;
+const modelCmd = slash.find((s) => s.c === "/model") || slash[0];
+
+const SRC = H.sources.filter((s) => s.count > 0).sort((a, b) => b.count - a.count);
+const ai = H.sources.find((s) => s.id === "claudeai");
+const lead = SRC[0], runner = SRC[1];
+const runnerPeak = runner ? H.months[runner.months.indexOf(Math.max(...runner.months))] : null;
+const appLabel = (s) => s.id === "claudeai" ? (ai && ai.imported ? "claude.ai & Claude app" : "Claude app (Cowork)") : s.label;
+
+/* ---------- slides ---------- */
+const S = [];
+
+// 0 — Intro
+S.push({ theme: "t-coral", dur: Infinity, html: `
+  ${shape("burst", "sh-a", "c-ink", "spin", 1)}
+  ${shape("circle", "sh-b", "c-acid", "bob", 3)}
+  ${shape("sparkle", "sh-c", "c-paper", "wob", 5)}
+  ${shape("squig", "sh-d", "c-ink", "bob", 4)}
+  <div class="content end">
+    <p class="kicker fu d0">Your ${D.year}, wrapped</p>
+    <h1>
+      ${ln("Claude", 1, "h1 mid wide")}
+      ${ln("Wrapped", 2, "h1 big narrow")}
+      ${ln(String(D.year), 3, "h1 big narrow outline")}
+    </h1>
+    <p class="body fu d6 mt2">${fmt(span)} days. ${fmt(H.prompts)} prompts. One very long conversation.</p>
+    <button class="pill fu d7 mt2" data-go="next">Let's go
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>` });
+
+// 1 — First words
+S.push({ theme: "t-ink", dur: 8500, html: `
+  ${shape("half", "sh-a", "c-coral", "", 1)}
+  ${shape("sparkle", "sh-b", "c-acid", "spin", 4)}
+  <div class="content">
+    <p class="kicker fu d0">Where it all began</p>
+    <h2 class="h2">
+      ${ln(`${DAY[first.getDay()]},`, 1)}
+      ${ln(`${MONTH[first.getMonth()]} ${first.getDate()}.`, 2, "ac")}
+    </h2>
+    <p class="body fu d5 mt2">${firstTime} ${partOfDay}. Your very first prompt, in ${appLabel(H.sources.find((s) => s.id === H.firstReal.source))}:</p>
+    <p class="quote pop d8">${esc(H.firstReal.text)}<span class="caret"></span></p>
+    <p class="mono dim fu d10 mt3">Exactly as typed. History doesn't do edits.</p>
+  </div>` });
+
+// 2 — Prompts
+S.push({ theme: "t-acid", dur: 8500, html: `
+  ${shape("flower", "sh-a", "c-cobalt", "spin-r", 2)}
+  ${shape("ring", "sh-b", "c-ink", "bob", 6)}
+  <div class="content end">
+    <p class="kicker fu d0">Prompts sent</p>
+    <p class="h3 fu d1">This year you sent Claude</p>
+    <p class="mega"><span class="ln"><span class="d2"><span data-count="${H.prompts}">0</span><span class="dot"></span></span></span></p>
+    ${ln("prompts.", 4, "h2")}
+    <p class="body fu d7 mt2">That's <b>${fmt(H.words)} words</b>, roughly ${fmt(pages)} pages of you explaining exactly what you want.</p>
+    <p class="mono fu d9 mt2">${fmt(H.sessions)} conversations &nbsp;/&nbsp; ${SRC.length} apps</p>
+  </div>` });
+
+// 2b — Where you talked
+const maxTot = Math.max(...H.months.map((m) => m.count));
+S.push({ theme: "t-coral sapps", dur: 9500, html: `
+  ${shape("burst8", "sh-a", "c-acid", "spin", 2)}
+  <div class="content">
+    <p class="kicker fu d0">Where you talked</p>
+    <h2 class="h2">${ln(esc(appLabel(lead)), 1)}${ln(`carried ${Math.round(lead.count / H.prompts * 100)}%.`, 2, "narrow")}</h2>
+    <ul class="apps">
+      ${SRC.map((s, i) => `<li class="fu d${3 + i}">
+        <p class="an">${esc(appLabel(s))}<small>${fmt(s.sessions)} conversations · since ${short(new Date(s.first))}</small></p>
+        <p class="cnt" data-count="${s.count}">0</p>
+        <div class="track"><div class="fill src-${s.id} d${5 + i}" style="--p:${(s.count / lead.count).toFixed(3)}"></div></div></li>`).join("")}
+    </ul>
+    <div class="stack fu d7" style="--n:${H.months.length}">
+      ${H.months.map((m, i) => `<div class="bar"><span class="col d${8 + i}" style="--v:${(m.count / maxTot).toFixed(3)}">${
+        H.sources.filter((s) => s.count).map((s) => `<i class="src-${s.id}" style="--h:${(s.months[i] / m.count).toFixed(3)}"></i>`).join("")}</span>
+        <span class="m">${MON[+m.month.slice(5) - 1]}</span></div>`).join("")}
+    </div>
+    <p class="mono fu d12 mt2">${runner ? `${esc(appLabel(runner))} peaked in ${MONTH[+runnerPeak.month.slice(5) - 1]}. ` : ""}${ai && ai.imported ? "" : "claude.ai chats aren't on this computer yet, so they're not counted."}</p>
+  </div>` });
+
+// 3 — Rhythm
+const maxM = Math.max(...H.months.map((m) => m.count));
+S.push({ theme: "t-cobalt", dur: 9500, html: `
+  <div class="content">
+    <p class="kicker fu d0">Your rhythm</p>
+    <h2 class="h2">${ln("You showed up", 1)}${ln(`${H.activeDays} of ${span} days.`, 2, "ac")}</h2>
+    <div class="bars" style="--n:${H.months.length}">
+      ${H.months.map((m, i) => `<div class="bar ${m.count === maxM ? "top" : ""}">
+        <span class="v fu d${4 + i}">${fmt(m.count)}</span>
+        <span class="col d${3 + i}" style="--v:${(m.count / maxM).toFixed(3)}"></span>
+        <span class="m">${MON[+m.month.slice(5) - 1]}</span></div>`).join("")}
+    </div>
+    <p class="body fu d9 mt2"><b>${topMonthName}</b> was your month: ${fmt(topMonth.count)} prompts.</p>
+    <div class="stat2 fu d10">
+      <div><p class="n ac" data-count="${streak.len}">0</p><p class="l">days in a row,<br>${short(ymd(streak.start))} to ${short(ymd(streak.end))}</p></div>
+      <div><p class="n" data-count="${busy.count}">0</p><p class="l">prompts on ${short(ymd(busy.date))},<br>your biggest day</p></div>
+    </div>
+  </div>` });
+
+// 4 — Clock
+const maxH = Math.max(...H.hours);
+const clockSvg = (() => {
+  let s = `<svg viewBox="-100 -100 200 200" role="img" aria-label="Prompts by hour of day">`;
+  H.hours.forEach((v, h) => {
+    const a = (h / 24) * Math.PI * 2 - Math.PI / 2, r0 = 40, r1 = 40 + (v / maxH) * 52;
+    const cls = h === peakH ? "peak" : (h >= 22 || h <= 4) ? "night" : "";
+    s += `<line class="${cls} d${Math.min(15, Math.floor(h / 2) + 2)}" pathLength="1" x1="${(r0 * Math.cos(a)).toFixed(2)}" y1="${(r0 * Math.sin(a)).toFixed(2)}" x2="${(r1 * Math.cos(a)).toFixed(2)}" y2="${(r1 * Math.sin(a)).toFixed(2)}"/>`;
+  });
+  [[0, "12A"], [6, "6A"], [12, "12P"], [18, "6P"]].forEach(([h, t]) => {
+    const a = (h / 24) * Math.PI * 2 - Math.PI / 2;
+    s += `<text class="hl" x="${(31 * Math.cos(a)).toFixed(1)}" y="${(31 * Math.sin(a)).toFixed(1)}">${t}</text>`;
+  });
+  s += `<text class="big" x="0" y="4">${nightPct}%</text><text class="small" x="0" y="15">AFTER 10 PM</text></svg>`;
+  return s;
+})();
+S.push({ theme: "t-ink", dur: 9500, html: `
+  ${shape("moon", "sh-a", "c-butter", "wob", 3)}
+  <div class="content">
+    <p class="kicker fu d0">Your clock</p>
+    <h2 class="h2">${ln("The world sleeps.", 1)}${ln("You prompt.", 2, "ac")}</h2>
+    <div class="clock fu d3">${clockSvg}</div>
+    <p class="body fu d10">${nightPct}% of your prompts landed after 10 PM. Your loudest hour was <b>${hourName(peakH)}</b>, and after midnight it was <b>${hourName(latePeak)}</b>.</p>
+  </div>` });
+
+// 5 — Top projects
+const maxP = p1.count;
+S.push({ theme: "t-butter", dur: 9500, html: `
+  ${shape("burst8", "sh-a", "c-coral", "spin", 2)}
+  <div class="content">
+    <p class="kicker fu d0">Your top projects</p>
+    <h2 class="h2">${p1.name === "Job hunt"
+      ? ln("Your #1 wasn't", 1) + ln("a product.", 2) + ln("It was the hunt.", 3, "narrow")
+      : ln(`${p1.name}`, 1) + ln("had your heart.", 2)}</h2>
+    <ol class="rank">
+      ${top5.map((p, i) => `<li class="${i === 0 ? "first" : ""} fu d${6 + i}">
+        <span class="rk">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="ct">${fmt(p.count)}</span></li>`).join("")}
+    </ol>
+    <p class="mono dim fu d12 mt2">Ranked by how often you named each one in a prompt.</p>
+  </div>` });
+
+// 6 — The race
+const raceSvg = (() => {
+  const W = 300, x0 = 26, x1 = 290, y0 = 14, gap = 30, n = race.length;
+  const X = (i) => x0 + (i * (x1 - x0)) / Math.max(1, n - 1), Y = (r) => y0 + (r - 1) * gap;
+  let s = `<svg viewBox="0 0 ${W} ${y0 + gap * 4 + 26}" role="img" aria-label="Monthly ranking of top projects">`;
+  for (let r = 1; r <= 5; r++) s += `<text class="rl" x="12" y="${Y(r) + 2.4}">${r}</text>`;
+  order.forEach((name, k) => {
+    const pts = race.map((m, i) => `${X(i).toFixed(1)},${Y(m.rank[name])}`).join(" ");
+    s += `<polyline class="l${k + 1} d${2 + k}" pathLength="1" points="${pts}"/>`;
+  });
+  order.forEach((name, k) => race.forEach((m, i) => {
+    const zero = m.counts[name] === 0;
+    s += `<circle class="l${k + 1} ${zero ? "zero" : ""} d${Math.min(15, 6 + i)}" cx="${X(i).toFixed(1)}" cy="${Y(m.rank[name])}" r="${m.rank[name] === 1 && !zero ? 5.4 : 3.4}"/>`;
+  }));
+  race.forEach((m, i) => s += `<text class="ml" x="${X(i).toFixed(1)}" y="${y0 + gap * 4 + 20}">${MON[+m.month.slice(5) - 1]}</text>`);
+  return s + `</svg>`;
+})();
+S.push({ theme: "t-forest", dur: 10000, html: `
+  <div class="content">
+    <p class="kicker fu d0">The race</p>
+    <h2 class="h2">${summerLead === fallLead
+      ? ln(`${inSentence(summerLead)}`, 1) + ln("never let go.", 2, "ac")
+      : ln(`${inSentence(summerLead)} owned`, 1) + ln("the summer.", 2) + ln(`${inSentence(fallLead)}`, 3, "ac") + ln("took the fall.", 4, "ac")}</h2>
+    <div class="race fu d3">${raceSvg}</div>
+    <div class="legend fu d9">${order.map((n, k) => `<span><i class="sw${k + 1}"></i>${esc(n)}</span>`).join("")}</div>
+    <p class="mono dim fu d11 mt2">Monthly rank among your top five. Hollow dot means not mentioned that month.</p>
+  </div>` });
+
+// 7 — Catchphrase
+const word = catch1.p.toUpperCase();
+const row = (cls, rev, dur) => `<div class="mq-wrap"><div class="mq ${rev ? "rev" : ""}" style="--mqd:${dur}s">${
+  Array.from({ length: 8 }, (_, i) => `<span class="${i % 2 ? cls[1] : cls[0]}">${word}</span>`).join("")}</div></div>`;
+S.push({ theme: "t-pink", dur: 8500, html: `
+  <div class="wall fu d0" aria-hidden="true">
+    ${row(["f", "o"], false, 22)}${row(["o", "b"], true, 18)}${row(["b", "f"], false, 26)}${row(["f", "o"], true, 20)}${row(["o", "f"], false, 24)}${row(["b", "o"], true, 19)}${row(["f", "b"], false, 23)}
+  </div>
+  <div class="content end">
+    <div class="slab">
+      <p class="kicker fu d3">Your catchphrase</p>
+      <h2 class="h1 narrow">${ln(`“${catch1.p.replace(/^i /, "I ")}”`, 4)}</h2>
+      <p class="h3 fu d6 mt1"><span data-count="${catch1.count}">0</span> times. No notes.</p>
+      <div class="chips fu d8 mt2">${phrases.slice(1, 5).map((p) => `<span class="chip">${esc(p.p)} <em>${fmt(p.count)}</em></span>`).join("")}</div>
+    </div>
+  </div>` });
+
+// 8 — Yes
+S.push({ theme: "t-mint", dur: 8500, html: `
+  ${shape("sparkle", "sh-a", "c-coral", "spin", 5)}
+  ${shape("circle", "sh-b", "c-cobalt", "bob", 6)}
+  <div class="content end">
+    <p class="kicker fu d0">Your green light</p>
+    <p class="h3 fu d1">And when Claude asked, you said</p>
+    <p class="mega">${ln("YES.", 2, "stretch")}</p>
+    <p class="body fu d6">You told Claude <b>yes</b> <span data-count="${H.yes}">0</span> times. Your favourite short replies:</p>
+    <div class="chips mt2">${replies.map((r, i) => `<span class="chip ${i === 2 ? "solid" : ""} pop d${7 + i}">${esc(r.t)} <em>×${r.count}</em></span>`).join("")}</div>
+  </div>` });
+
+// 9 — /model
+S.push({ theme: "t-sky", dur: 8500, html: `
+  ${shape("ring", "sh-a", "c-coral", "bob", 2)}
+  <div class="content end">
+    <p class="kicker fu d0">Your most-used command</p>
+    <div class="slot fu d1" aria-hidden="true"><div class="reel">${["Opus", "Sonnet", "Haiku", "Fable", "Opus"].map((m) => `<span>${m}</span>`).join("")}</div><span class="tag">/model</span></div>
+    <h2 class="h1">${ln(`You typed <span class="cmd">${esc(modelCmd.c)}</span>`, 2, "semi")}${ln(`<span data-count="${modelCmd.count}">0</span> times.`, 3, "narrow")}</h2>
+    <p class="body fu d6 mt2">Picking the right brain for every job. Or just can't commit. We'll never tell.</p>
+    <div class="chips fu d8 mt2">${slash.filter((s) => s !== modelCmd).slice(0, 4).map((s) => `<span class="chip">${esc(s.c)} <em>${fmt(s.count)}</em></span>`).join("")}</div>
+  </div>` });
+
+// 10 — Behind the scenes
+S.push({ theme: "t-paper", dur: 10000, html: `
+  ${shape("burst", "sh-a", "c-cobalt", "spin", 2)}
+  <div class="content">
+    <p class="kicker fu d0">Inside Claude Code · ${short(fromD)} to ${short(toD)}</p>
+    <h2 class="h2">${ln("While you typed,", 1)}${ln("Claude got busy.", 2, "ac")}</h2>
+    <div class="grid4 fu d4">
+      <div><p class="n" data-count="${L.commands}">0</p><p class="l">commands run</p></div>
+      <div><p class="n" data-count="${L.reads}">0</p><p class="l">files read</p></div>
+      <div><p class="n" data-count="${L.edits}">0</p><p class="l">files written or edited</p></div>
+      <div><p class="n">${tokensM}</p><p class="l">tokens written back to you</p></div>
+    </div>
+    <p class="mono fu d8 mt3">Who did the talking</p>
+    <div class="split">${models.slice(0, 3).map((m, i) => { const p = m.count / modelTotal; return `<div class="${"abc"[i]} d${9 + i}" style="--p:${p.toFixed(3)}">${p > .3 ? `${prettyModel(m.m)} · ${Math.round(p * 100)}%` : p > .1 ? `${prettyModel(m.m).split(" ")[0]}` : ""}</div>`; }).join("")}</div>
+    <p class="mono dim fu d12 mt3">Claude Code keeps full session logs for about 30 days, so this page covers the last month only.</p>
+  </div>` });
+
+// 11 — Graveyard
+S.push({ theme: "t-ink", dur: 10000, html: `
+  ${shape("flower", "sh-a", "c-coral", "spin", 2)}
+  <div class="content">
+    <p class="kicker fu d0">In memoriam</p>
+    <h2 class="h2">${ln(`<span data-count="${D.graveyard.total}">0</span> ideas`, 1)}${ln("didn't make it.", 2, "ac")}</h2>
+    <ul class="grave">
+      ${D.graveyard.items.map((g, i) => `<li class="fu d${3 + i}"><span class="x">×${g.n}</span><span class="nm"><span class="d${6 + i}">${esc(g.name)}</span></span><span class="meta">${esc(g.when)}</span></li>`).join("")}
+    </ul>
+    <p class="body fu d14 mt2">Shelved, killed or vetoed. Killing ideas early is a skill, and you have it.</p>
+  </div>` });
+
+// 12 — Club
+const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+S.push({ theme: "t-clay", dur: 9500, html: `
+  ${shape("burst", "sh-a", "c-coral", "spin-r", 1)}
+  ${shape("sparkle", "sh-b", "c-butter", "wob", 6)}
+  <div class="content">
+    <p class="kicker fu d0">Your Claude club</p>
+    <p class="h3 fu d1">You're a</p>
+    <h2 class="h1 narrow mt1">${clubShort.split(" ").map((w, i) => ln(esc(w), 2 + i)).join("")}</h2>
+    <p class="body fu d5 mt2">${esc(club.line)}</p>
+    <div class="clubs">${D.persona.clubs.map((c, i) => `<div class="club ${c.id === club.id ? "me pop" : "fu"} d${7 + i}">
+      ${c.id === club.id ? check : ""}<div><p class="cn">${esc(c.name.replace(/^The /, ""))}</p><p class="cl mt1">${esc(c.line)}</p></div></div>`).join("")}</div>
+    <p class="mono fu d12 mt2">${nightPct}% after 10 PM · ${fmt(D.persona.build)} "build" words vs ${fmt(D.persona.think)} "think" words</p>
+  </div>` });
+
+// 13 — Summary
+S.push({ theme: "t-coral", dur: Infinity, html: `
+  <div class="content">
+    <div class="card pop d0" id="card">
+      ${shape("burst", "sh-a", "c-coral", "spin", 3)}
+      <p class="hd">Claude Wrapped ${D.year}</p>
+      <p class="mega" data-count="${H.prompts}">0</p>
+      <p class="sub">prompts sent</p>
+      <div class="cols">
+        <div><h4>Top projects</h4><ol>${top5.map((p, i) => `<li><b>${i + 1}</b>${esc(p.name)}</li>`).join("")}</ol></div>
+        <div>
+          <div class="blk"><h4>Catchphrase</h4><p class="val">“${esc(catch1.p.replace(/^i /, "I "))}”</p></div>
+          <div class="blk"><h4>Club</h4><p class="val acid">${esc(clubShort)}</p></div>
+        </div>
+      </div>
+      <div class="cols two">
+        <div><h4>Top command</h4><p class="val">${esc(modelCmd.c)} <span class="x2">×${fmt(modelCmd.count)}</span></p></div>
+        <div><h4>Biggest month</h4><p class="val">${topMonthName}</p></div>
+      </div>
+      <div class="statrow">
+        <div><p class="n">${streak.len}</p><p class="l">day streak</p></div>
+        <div><p class="n">${nightPct}%</p><p class="l">after 10 PM</p></div>
+        <div><p class="n">${D.graveyard.total}</p><p class="l">ideas killed</p></div>
+      </div>
+    </div>
+    <div class="actions fu d4">
+      <button class="pill" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save image</button>
+      <button class="pill ghost" data-go="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Watch again</button>
+    </div>
+  </div>` });
+
+/* ---------- video mode: the intro moves on by itself ---------- */
+const VIDEO = new URLSearchParams(location.search).has("video");
+if (VIDEO) { document.documentElement.classList.add("video"); S[0].dur = 4200; }
+
+/* ---------- render ---------- */
+const slidesEl = document.getElementById("slides"), segsEl = document.getElementById("segs"), stage = document.getElementById("stage");
+slidesEl.innerHTML = S.map((s, i) => `<section class="slide s${i} ${s.theme}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${S.length}" aria-hidden="true">${s.html}</section>`).join("");
+segsEl.innerHTML = S.map(() => `<div class="seg"><i></i></div>`).join("");
+const slides = [...slidesEl.children], segs = [...segsEl.children];
+
+/* ---------- count-up ---------- */
+const countUp = (root) => root.querySelectorAll("[data-count]").forEach((el) => {
+  const to = +el.dataset.count;
+  if (reduce) { el.textContent = fmt(to); return; }
+  const delay = 350, dur = 1500, t0 = performance.now() + delay;
+  el.textContent = "0";
+  const tick = (t) => {
+    const p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
+    el.textContent = fmt(to * e);
+    if (p < 1 && root.classList.contains("is-active")) requestAnimationFrame(tick); else el.textContent = fmt(to);
+  };
+  requestAnimationFrame(tick);
+});
+
+/* ---------- story engine ---------- */
+let cur = -1, paused = false;
+const status = document.getElementById("status");
+function go(i, dir = 1) {
+  i = Math.max(0, Math.min(S.length - 1, i));
+  if (i === cur) return;
+  const prev = slides[cur];
+  slides.forEach((s) => s.classList.remove("is-prev"));
+  if (prev) { prev.classList.remove("is-active", "back"); prev.classList.add("is-prev"); prev.setAttribute("aria-hidden", "true"); }
+  cur = i;
+  const s = slides[i];
+  void s.offsetWidth; // restart animations
+  s.classList.toggle("back", dir < 0);
+  s.classList.add("is-active");
+  s.setAttribute("aria-hidden", "false");
+  stage.className = `stage ${S[i].theme}${paused ? " paused" : ""}`;
+  segs.forEach((g, k) => {
+    g.classList.remove("now", "done", "hold");
+    if (k < i) g.classList.add("done");
+  });
+  const g = segs[i];
+  void g.offsetWidth;
+  const dur = S[i].dur;
+  if (!isFinite(dur) || reduce) g.classList.add("hold");
+  else { g.style.setProperty("--dur", dur + "ms"); g.classList.add("now"); }
+  countUp(s);
+  status.textContent = `Story ${i + 1} of ${S.length}`;
+}
+segs.forEach((g, k) => g.firstElementChild.addEventListener("animationend", () => { if (k === cur && k < S.length - 1) go(k + 1); }));
+const next = () => go(cur + 1, 1), prev = () => go(cur - 1, -1);
+
+function setPause(p) {
+  paused = p;
+  stage.classList.toggle("paused", p);
+  const b = document.getElementById("pause");
+  b.setAttribute("aria-pressed", String(p)); b.setAttribute("aria-label", p ? "Play" : "Pause");
+  b.querySelector(".ic-pause").hidden = p; b.querySelector(".ic-play").hidden = !p;
+}
+
+document.getElementById("pause").addEventListener("click", (e) => { e.stopPropagation(); setPause(!paused); });
+document.getElementById("restart").addEventListener("click", (e) => { e.stopPropagation(); go(0, -1); });
+document.getElementById("prev").addEventListener("click", prev);
+document.getElementById("next").addEventListener("click", next);
+
+// tap left/right, hold to pause
+let holdT = null, held = false, wasPaused = false;
+stage.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button")) return;
+  held = false; wasPaused = paused;
+  holdT = setTimeout(() => { held = true; setPause(true); }, 220);
+});
+stage.addEventListener("pointerup", (e) => {
+  clearTimeout(holdT);
+  if (e.target.closest("button")) return;
+  if (held) { held = false; setPause(wasPaused); return; }
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left < r.width * 0.3) ? prev() : next();
+});
+stage.addEventListener("pointercancel", () => { clearTimeout(holdT); if (held) { held = false; setPause(wasPaused); } });
+slidesEl.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  e.stopPropagation();
+  b.dataset.go === "next" ? next() : go(0, -1);
+});
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") next();
+  else if (e.key === "ArrowLeft") prev();
+  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); setPause(!paused); }
+  else if (e.key === "Escape") go(0, -1);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) setPause(true); });
+
+// pointer parallax for shapes
+if (!reduce) stage.addEventListener("pointermove", (e) => {
+  const r = stage.getBoundingClientRect();
+  stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+  stage.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+});
+
+/* ---------- save share image ---------- */
+document.getElementById("save").addEventListener("click", async (e) => {
+  e.stopPropagation();
+  await document.fonts.ready;
+  const css = getComputedStyle(document.documentElement), C = (n) => css.getPropertyValue(n).trim();
+  const W = 1080, Hh = 1920, c = document.createElement("canvas"); c.width = W; c.height = Hh;
+  const x = c.getContext("2d");
+  const font = (w, size, stretch = "normal", fam = "Archivo") => { x.font = `${w} ${size}px "${fam}"`; if ("fontStretch" in x) x.fontStretch = stretch; };
+  x.fillStyle = C("--coral"); x.fillRect(0, 0, W, Hh);
+  // card
+  const m = 64, r = 48;
+  x.fillStyle = C("--ink"); x.beginPath(); x.roundRect(m, m, W - m * 2, Hh - m * 2, r); x.fill();
+  x.save(); x.beginPath(); x.roundRect(m, m, W - m * 2, Hh - m * 2, r); x.clip();
+  // burst
+  x.fillStyle = C("--coral"); x.beginPath();
+  const bx = W - m - 130, by = m + 130, br = 80;
+  for (let i = 0; i < 24; i++) { const rr = i % 2 ? br * .66 : br, a = Math.PI * i / 12 - Math.PI / 2; i ? x.lineTo(bx + rr * Math.cos(a), by + rr * Math.sin(a)) : x.moveTo(bx + rr * Math.cos(a), by + rr * Math.sin(a)); }
+  x.closePath(); x.fill(); x.restore();
+  const P = m + 72;
+  x.fillStyle = C("--paper"); font(700, 30, "normal", "JetBrains Mono"); x.fillText(`CLAUDE WRAPPED ${D.year}`, P, m + 110);
+  x.fillStyle = C("--coral"); font(900, 330, "ultra-condensed"); x.fillText(fmt(H.prompts), P - 8, 540);
+  x.fillStyle = C("--paper"); font(800, 58); x.fillText("prompts sent", P, 680);
+  // columns
+  const cy = 820, c2 = 590;
+  const label = (t, X, Y) => { x.globalAlpha = .6; font(700, 26, "normal", "JetBrains Mono"); x.fillStyle = C("--paper"); x.fillText(t.toUpperCase(), X, Y); x.globalAlpha = 1; };
+  label("Top projects", P, cy);
+  top5.forEach((p, i) => { const Y = cy + 76 + i * 72; x.fillStyle = C("--coral"); font(900, 52, "ultra-condensed"); x.fillText(String(i + 1), P, Y); x.fillStyle = C("--paper"); font(800, 46); x.fillText(p.name, P + 50, Y); });
+  label("Catchphrase", c2, cy);
+  x.fillStyle = C("--paper"); font(900, 74); x.fillText(`“${catch1.p.replace(/^i /, "I ")}”`, c2, cy + 86);
+  label("Club", c2, cy + 190);
+  x.fillStyle = C("--acid"); font(900, 70); clubShort.split(" ").forEach((w, i) => x.fillText(w, c2, cy + 276 + i * 72));
+  const ey = cy + 560;
+  label("Top command", P, ey); label("Biggest month", c2, ey);
+  x.fillStyle = C("--paper"); font(900, 66); x.fillText(modelCmd.c, P, ey + 84);
+  const cw = x.measureText(modelCmd.c).width; x.globalAlpha = .6; font(700, 32, "normal", "JetBrains Mono"); x.fillText(`×${fmt(modelCmd.count)}`, P + cw + 20, ey + 78); x.globalAlpha = 1;
+  x.fillStyle = C("--paper"); font(900, 66); { const maxW = W - P - c2, w0 = x.measureText(topMonthName).width; if (w0 > maxW) font(900, Math.floor(66 * maxW / w0)); } x.fillText(topMonthName, c2, ey + 84);
+  // stat row
+  const sy = Hh - m - 250;
+  x.globalAlpha = .25; x.fillStyle = C("--paper"); x.fillRect(P, sy, W - P * 2, 3); x.globalAlpha = 1;
+  [[String(streak.len), "day streak"], [`${nightPct}%`, "after 10 PM"], [String(D.graveyard.total), "ideas killed"]].forEach(([n, l], i) => {
+    const X = P + i * ((W - P * 2) / 3);
+    x.fillStyle = C("--paper"); font(900, 120, "ultra-condensed"); x.fillText(n, X, sy + 140);
+    x.globalAlpha = .6; font(600, 28, "normal", "JetBrains Mono"); x.fillText(l, X, sy + 190); x.globalAlpha = 1;
+  });
+  c.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `claude-wrapped-${D.year}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+});
+
+/* ---------- go ---------- */
+const start = +new URLSearchParams(location.search).get("s") || 0;
+// ?video=wait lets a recorder start the story once it is already filming
+if (new URLSearchParams(location.search).get("video") === "wait") window.startStory = () => go(start);
+else document.fonts.ready.then(() => go(start));
+})();
+</script>
+</body>
+</html>
