@@ -13,15 +13,35 @@ export default function SectionFilm({ src, poster, label, transcript }) {
 
   useEffect(() => {
     const el = video.current
+    let timer = 0
+    // Starting a film holds the page up for a moment, so it waits until the scrolling has settled.
+    const settle = () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        window.removeEventListener('scroll', settle)
+        if (!stopped.current && !el.ended) el.play().catch(() => {})
+      }, 160)
+    }
+    const cancel = () => {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', settle)
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
+        cancel()
         if (!entry.isIntersecting) el.pause()
-        else if (!calm && !stopped.current && !el.ended) el.play().catch(() => {})
+        else if (!calm && !stopped.current && !el.ended) {
+          window.addEventListener('scroll', settle, { passive: true })
+          settle()
+        }
       },
       { threshold: 0.5 },
     )
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      cancel()
+      observer.disconnect()
+    }
   }, [calm])
 
   const toggle = () => {

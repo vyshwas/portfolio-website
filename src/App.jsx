@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { useReducedMotion, scrollToTarget } from './lib/motion.js'
+import { warmUp } from './lib/warm-up.js'
 import Nav from './components/Nav.jsx'
 import Hero from './components/GardenHero.jsx'
 import About from './components/About.jsx'
@@ -33,6 +34,7 @@ export default function App() {
       delete window.__lenis
     }
   }, [calm])
+  useEffect(() => { warmUp() }, [])
   useEffect(() => {
     let cancelled = false
     const refresh = () => {

@@ -50,7 +50,8 @@ export default function Specimen({ slug, alt, live, calm }) {
       if (visible && !organism.current && !started) started = setTimeout(() => {
         abandon = growGently(slug, grown => {
           organism.current = grown
-          draw()
+          // already scrolled past: the first drawing holds the page up, so it waits until the card is seen again
+          if (visible || calm) draw()
           setAction(grown.actionLabel())
           sync()
         })

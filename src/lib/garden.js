@@ -383,9 +383,11 @@ export function createGarden(canvas, { still = false, onReady } = {}) {
   const tick = now => {
     frame = requestAnimationFrame(tick)
     const dt = last ? Math.min((now - last) / 1000, .05) : 0
+    // the growth keeps closer to real time than the drift, so a busy moment does not hold back the words
+    const grown = last ? Math.min((now - last) / 1000, .35) : 0
     last = now
     state.time += dt
-    state.intro = Math.min(1, state.intro + dt / 3.5)
+    state.intro = Math.min(1, state.intro + grown / 3.5)
     if (!introDone && state.intro > .68) { introDone = true; onReady?.() }
     state.scatter += (state.goal - state.scatter) * Math.min(1, dt * 2.6)
     state.px += (state.tx - state.px) * .045

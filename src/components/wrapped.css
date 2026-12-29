@@ -49,6 +49,7 @@
   position: absolute; left: 25%; top: 41%; width: 76px; height: 76px; margin: -38px 0 0 -38px;
   display: grid; place-items: center; border-radius: var(--radius-pill);
   background: var(--night); color: var(--mineral); transition: transform .3s var(--ease), background .25s var(--ease);
+  will-change: transform; /* its own layer: drawn together with the poster it made scrolling pause here */
 }
 .wr-poster-play svg { width: 30px; height: 30px; margin-left: 4px; }
 .wr-poster:hover .wr-poster-play { transform: scale(1.08); background: var(--pollen); color: var(--night); }
